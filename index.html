@@ -96,7 +96,17 @@ nav.top a:hover::after,nav.top a.on::after{right:0}
 section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
 .eb{display:flex;align-items:baseline;gap:10px;color:var(--mute);font-size:15px;margin-bottom:12px}
 .eb i{font-family:"Instrument Serif",serif;color:var(--blue2);font-size:22px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:36px}
+.head{display:block;margin-bottom:36px}
+@media(min-width:900px){.head h2{white-space:nowrap}.head h2.long{font-size:clamp(28px,2.6vw,44px)}}
+.note{position:relative;display:flex;align-items:flex-start;gap:12px;max-width:640px;margin-top:20px;padding:14px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(79,125,255,.12),rgba(42,212,255,.05));border:1px solid rgba(143,176,255,.45);box-shadow:0 0 22px -6px rgba(79,125,255,.7),inset 0 0 18px -10px rgba(143,176,255,.8);overflow:visible}
+.note::before{content:"";position:absolute;inset:-1px;border-radius:14px;padding:1px;background:linear-gradient(110deg,transparent 30%,rgba(230,238,255,.9) 50%,transparent 70%);background-size:250% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:shine 4s linear infinite;pointer-events:none}
+.note p{margin:0;color:#e3e9f7;font-size:15px;line-height:1.55}
+.note .ni{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 13px Inter,sans-serif;color:#0b1020;background:#8fb0ff;box-shadow:0 0 12px rgba(143,176,255,.8);margin-top:1px}
+.note .arw{position:absolute;right:-30px;bottom:-34px;color:#8fb0ff;filter:drop-shadow(0 0 6px rgba(143,176,255,.8))}
+.note.right{margin-left:auto}.note.right .arw{right:auto;left:30px;bottom:-40px;transform:scaleX(-1)}
+@media(max-width:760px){.note .arw{display:none}}
+@media(prefers-reduced-motion:reduce){.note::before{animation:none}}
+.tglow{background:linear-gradient(90deg,#8fb0ff,#e6eeff,#4f7dff,#8fb0ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 14px rgba(79,125,255,.6));padding-right:.08em}
 .head p{color:var(--mute)}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .js .rv.in{opacity:1;transform:none}
@@ -383,7 +393,7 @@ html,body{overflow-x:clip}
 <section id="experience">
   <div class="wrap">
     <p class="eb"><i>02</i>Experience</p>
-    <div class="head"><h2 class="gh">Flight path</h2><p>Research, engineering teams and industry. Each role says whether it is ongoing, completed or about to start.</p></div>
+    <div class="head"><h2 class="gh">Flight path</h2></div>
     <div class="path" id="path"><div class="rail"><div class="fill" id="fill"></div><div class="ship" id="ship"></div></div><div id="xp"></div></div>
   </div>
 </section>
@@ -391,7 +401,7 @@ html,body{overflow-x:clip}
 <section id="projects">
   <div class="wrap">
     <p class="eb"><i>03</i>Projects</p>
-    <div class="head"><h2 class="gh">Selected work</h2><p>Every cover is live. Hover a video project to play it, and open any card for the full story: what I built, what came out, how I checked it and where the model stops.</p></div>
+    <div class="head"><h2 class="gh">Selected work</h2><div class="note"><span class="ni">i</span><p>Every cover is live. Hover a video project to play it, and open any card for the full story: what I built, what came out, how I checked it and where the model stops.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     <div class="tabs" role="tablist" aria-label="Filter projects">
       <button role="tab" data-f="all" aria-selected="true">All</button>
       <button role="tab" data-f="sim" aria-selected="false">Simulation and CFD</button>
@@ -405,7 +415,7 @@ html,body{overflow-x:clip}
 <section id="lab">
   <div class="wrap">
     <p class="eb"><i>04</i>Flight lab</p>
-    <div class="head"><h2 class="gh">Interactive Supersonic Nozzle Simulator</h2><p>The converging–diverging nozzle from my C++17 solver project, live. Lower the back pressure and watch the flow choke, a normal shock walk down the diverging section and out of the exit, and the jet turn into shock diamonds.</p></div>
+    <div class="head"><h2 class="gh long">Interactive Supersonic Nozzle Simulator</h2><div class="note right"><span class="ni">i</span><p>This is the converging–diverging nozzle from my C++17 solver project, running live. Lower the back pressure and watch the flow choke, a normal shock walk down the diverging section and out of the exit, and the jet turn into shock diamonds.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     <div class="lab rv">
       <div>
         <label for="pb">Back pressure p<sub>b</sub>/p<sub>0</sub> <span id="pbv"></span></label>
@@ -429,7 +439,7 @@ html,body{overflow-x:clip}
 <section id="awards">
   <div class="wrap">
     <p class="eb"><i>05</i>Awards</p>
-    <div class="head"><h2 class="gh gold">Awards and honours</h2><p>Recognition from national competitions, AUB and diplomacy.</p></div>
+    <div class="head"><h2 class="gh gold">Awards and honours</h2></div>
     <div class="aw" id="aw"></div>
   </div>
 </section>
@@ -437,7 +447,7 @@ html,body{overflow-x:clip}
 <section id="leadership">
   <div class="wrap">
     <p class="eb"><i>06</i>Business and leadership</p>
-    <div class="head"><h2 class="gh">Beyond Engineering: Entrepreneurship and Leadership</h2><p>A startup I co-founded, sales, sponsorship, diplomacy and public speaking.</p></div>
+    <div class="head"><h2 class="gh long">Beyond Engineering: Entrepreneurship and Leadership</h2></div>
     <div class="bl" id="bl"></div>
   </div>
 </section>
@@ -445,7 +455,7 @@ html,body{overflow-x:clip}
 <section id="education">
   <div class="wrap">
     <p class="eb"><i>07</i>Education</p>
-    <div class="head"><h2>Academic background</h2><p>Honours, coursework and where it started.</p></div>
+    <div class="head"><h2 class="gh">Academic background</h2></div>
     <div class="edu rv">
       <div><div class="ecov"><img src="media/photos/aub-campus.jpg" alt="The American University of Beirut campus and logo" loading="lazy" decoding="async" style="object-position:50% 50%"></div><p class="when">2025 – expected June 2029</p><h3 style="margin-top:6px">B.E. Mechanical Engineering</h3><p>American University of Beirut, Maroun Semaan Faculty of Engineering and Architecture.</p><div class="medals"><span>Dean's Honor List</span><span>AUB Honor Society</span><span>Merit Recipient</span></div><p style="margin-top:14px">Coursework: Thermodynamics, Dynamics, Engineering Materials, Differential Equations, Linear Algebra.</p></div>
       <div><div class="ecov amjad"><img src="media/logos/amjad.png" alt="Amjad High School logo" loading="lazy" decoding="async"></div><p class="when">Before AUB</p><h3 style="margin-top:6px">Lebanese Baccalaureate, General Sciences</h3><p>Amjad High School, Lebanon.</p><div class="medals"><span>Grade: 92 / 100</span><span>60+ volunteer hours</span></div><p style="margin-top:14px">Member of the Science and Health Club, with more than 60 hours of volunteering.</p></div>
@@ -456,7 +466,7 @@ html,body{overflow-x:clip}
 <section id="skills">
   <div class="wrap">
     <p class="eb"><i>08</i>Skills</p>
-    <div class="head"><h2>Technical skills</h2><p>Thermofluids at the core, aerospace all around it.</p></div>
+    <div class="head"><h2 class="gh">Technical skills</h2></div>
     <div class="skgrid rv">
       <div class="orbit" id="orbit"><div class="core">KEZ</div></div>
       <div class="sk">
@@ -474,7 +484,7 @@ html,body{overflow-x:clip}
   <div class="wrap">
     <p class="eb"><i>09</i>Contact</p>
     <div class="contact rv">
-      <div><h2 class="big">Get in <span class="ser">touch</span></h2><p style="color:var(--mute);margin-top:18px;max-width:48ch">I'm looking for a Summer 2027 research or R&amp;D internship in flight sciences, CFD or aerospace engineering. If you work on these problems, I'd like to hear from you.</p><p style="margin-top:22px"><a class="btn cvb" href="media/Karim_El_Zahran_CV.pdf" download="Karim_El_Zahran_CV.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a></p></div>
+      <div><h2 class="big">Get in <span class="ser tglow">touch</span></h2><p style="color:var(--mute);margin-top:18px;max-width:48ch">I'm looking for a Summer 2027 research or R&amp;D internship in flight sciences, CFD or aerospace engineering. If you work on these problems, I'd like to hear from you.</p><p style="margin-top:22px"><a class="btn cvb" href="media/Karim_El_Zahran_CV.pdf" download="Karim_El_Zahran_CV.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a></p></div>
       <div class="links" id="links"></div>
     </div>
   </div>
