@@ -16,8 +16,8 @@
 <meta name="twitter:title" content="Karim El Zahran · Aerospace &amp; Propulsion">
 <meta name="twitter:description" content="Mechanical engineering student at AUB working on rocket propulsion, UAV aerodynamics and in-house CFD solvers. Research with TU Delft and the University of Salford.">
 <meta name="twitter:image" content="https://karim-zahran.github.io/media/og.jpg">
-<link rel="preload" as="image" href="media/hero-fh.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="image" href="media/hero-fh.jpg" media="(min-width:761px)"><link rel="preload" as="image" href="media/hero-fh-m.jpg" media="(max-width:760px)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 /* VOICE  aerospace engineering portfolio: calm, dark, precise, the work moving on screen
@@ -325,7 +325,7 @@ html,body{overflow-x:clip}
 
 <main id="main">
 <div class="hero" id="top">
-  <video id="skyv" class="skyv" autoplay muted loop playsinline preload="metadata" poster="media/hero-fh.jpg" aria-label="SpaceX Falcon Heavy climbing after launch, photo gently animated"><source src="media/hero-fh.mp4" type="video/mp4"></video>
+  <video id="skyv" class="skyv" autoplay muted loop playsinline preload="metadata" poster="media/hero-fh.jpg" aria-label="SpaceX Falcon Heavy climbing after launch, photo gently animated"><source media="(max-width:760px)" src="media/hero-fh-m.mp4" type="video/mp4"><source src="media/hero-fh.mp4" type="video/mp4"></video><script>if(matchMedia("(max-width:760px)").matches)document.getElementById("skyv").poster="media/hero-fh-m.jpg"</script>
   <div class="shade"></div>
   <div class="wrap">
     <span class="badge">Seeking a Summer 2027 research or R&amp;D internship</span>
@@ -473,8 +473,6 @@ html,body{overflow-x:clip}
 
 <dialog id="dlg" aria-labelledby="dlgt"><div class="dl" id="dlbody"></div></dialog>
 
-<script src="lib/three.min.js"></script>
-<script src="lib/three-extras.js"></script><script src="lib/covers.js"></script>
 
 <script>
 {
@@ -720,10 +718,10 @@ const drawHud=(o,c,cw,ch,pts)=>{const H=HUD[o.kind];if(!H||!pts)return;
 /* ---------- rendered project clips (Blender Cycles) + explainer HUD driven by exported 3D anchor tracks ---------- */
 const CLIPS=new Set(['tilt','spear','lre','nozzle','hybrid','stirling','metro']);
 const TRK={};const getTrk=k=>{if(!TRK[k]){TRK[k]={a:null};fetch('media/clips/'+k+'.json').then(r=>r.json()).then(j=>TRK[k]=j).catch(()=>{})}return TRK[k]};
-const ioV=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src='media/clips/'+v.dataset.clip+'.mp4';if(!still)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'60px'});
+const ioV=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.dataset.poster&&!v.poster)v.poster=v.dataset.poster;if(!v.src)v.src='media/clips/'+v.dataset.clip+'.mp4';if(!still)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'60px'});
 const huds=[];
-const ioH=new IntersectionObserver(es=>es.forEach(e=>{const h=huds.find(o=>o.cv===e.target);if(h)h.vis=e.isIntersecting}),{rootMargin:'40px'});
-const addHud=cv=>{const k=cv.dataset.k;getTrk(k);const o={cv,kind:k,ctx:cv.getContext('2d'),vid:cv.parentNode.querySelector('video.clip'),ht:Math.random()*3,vis:false,big:cv.classList.contains('big')};huds.push(o);ioH.observe(cv)};
+const ioH=new IntersectionObserver(es=>es.forEach(e=>{const h=huds.find(o=>o.cv===e.target);if(h){h.vis=e.isIntersecting;if(h.vis)getTrk(h.kind)}}),{rootMargin:'40px'});
+const addHud=cv=>{const k=cv.dataset.k;const o={cv,kind:k,ctx:cv.getContext('2d'),vid:cv.parentNode.querySelector('video.clip'),ht:Math.random()*3,vis:false,big:cv.classList.contains('big')};huds.push(o);ioH.observe(cv)};
 const hudPts=(o,cw,ch)=>{const T=TRK[o.kind];if(!T||!T.a||!o.vid)return null;const n=T.n,f=Math.floor((o.vid.currentTime||0)*T.fps)%n;
  const s=Math.max(cw/960,ch/540),dx=(cw-960*s)/2,dy=(ch-540*s)/2,pts={};for(const k in T.a){const q=T.a[k][Math.min(f,T.a[k].length-1)];pts[k]=[q[0]*960*s+dx,q[1]*540*s+dy,!!q[2]]}return pts};
 let lastH=0;
@@ -790,7 +788,7 @@ const P=[
   ov:'I volunteered at AUB\'s Red Room makerspace on interdisciplinary CAD-to-prototype development, fabrication and design iteration.',hi:['Completed.'],scope:''}
 ];
 const cards=$('cards');
-const render=f=>{cards.innerHTML=P.map((p,i)=>({p,i})).filter(o=>f==='all'||o.p.f===f).map(({p,i})=>`<button class="card rv${i<2&&f==='all'?' wide':''}" data-i="${i}" type="button"><div class="pic">${p.img?`<img src="${p.img}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${p.vid}"></video><span class="play">▶ Hover to play</span>`:p.logo?`<div class="pic logo-cover" style="position:absolute;inset:0;background:${p.lbg}"><img src="${p.logo}" alt="" loading="lazy"></div>`:(CLIPS.has(p.cv)?`<video class="clip" muted loop playsinline preload="none" poster="media/clips/${p.cv}.jpg" data-clip="${p.cv}"></video><canvas class="hud" data-k="${p.cv}"></canvas><span class="live">${p.lab||'● 3D render'}</span>`:`<canvas data-cv="${p.cv}"></canvas><span class="live">● Live 3D</span>`)}</div><div class="body"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p>${p.vb?`<span class="vb">✓ Validated · ${esc(p.vb)}</span>`:''}<div class="chips">${p.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div><span class="more">View details →</span></div></button>`).join('');
+const render=f=>{cards.innerHTML=P.map((p,i)=>({p,i})).filter(o=>f==='all'||o.p.f===f).map(({p,i})=>`<button class="card rv${i<2&&f==='all'?' wide':''}" data-i="${i}" type="button"><div class="pic">${p.img?`<img src="${p.img}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${p.vid}"></video><span class="play">▶ Hover to play</span>`:p.logo?`<div class="pic logo-cover" style="position:absolute;inset:0;background:${p.lbg}"><img src="${p.logo}" alt="" loading="lazy"></div>`:(CLIPS.has(p.cv)?`<video class="clip" muted loop playsinline preload="none" data-poster="media/clips/${p.cv}.jpg" data-clip="${p.cv}"></video><canvas class="hud" data-k="${p.cv}"></canvas><span class="live">${p.lab||'● 3D render'}</span>`:`<canvas data-cv="${p.cv}"></canvas><span class="live">● Live 3D</span>`)}</div><div class="body"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p>${p.vb?`<span class="vb">✓ Validated · ${esc(p.vb)}</span>`:''}<div class="chips">${p.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div><span class="more">View details →</span></div></button>`).join('');
  cards.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',()=>openP(+c.dataset.i));const v=c.querySelector('video');
   if(v){const on=()=>{if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add('on')).catch(()=>{})},off=()=>{v.pause();v.classList.remove('on')};c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off);c.addEventListener('focus',on);c.addEventListener('blur',off)}});
  cards.querySelectorAll('canvas[data-cv]').forEach(cv=>makeCover(cv,cv.dataset.cv));cards.querySelectorAll('video.clip').forEach(v=>ioV.observe(v));cards.querySelectorAll('canvas.hud').forEach(addHud);watchRv()};
