@@ -269,6 +269,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue)}
 .lead-card{position:relative;overflow:hidden;isolation:isolate;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--s1);transition:border-color .25s}
 .lead-card:hover{border-color:#3d4660}
 .lead-card.glow-g{border-color:rgba(61,220,132,.7);box-shadow:0 0 0 1px rgba(61,220,132,.25),0 0 28px -4px rgba(61,220,132,.55)}
+.lead-card.glow-r{border-color:rgba(255,77,77,.75);box-shadow:0 0 0 1px rgba(255,77,77,.25),0 0 28px -4px rgba(255,60,60,.55)}
 .lead-card.glow-b{border-color:rgba(79,125,255,.75);box-shadow:0 0 0 1px rgba(79,125,255,.25),0 0 28px -4px rgba(79,125,255,.6)}
 .lead-card.glow-google{position:relative;border-color:transparent;box-shadow:0 0 26px -6px rgba(66,133,244,.55),0 0 26px -10px rgba(234,67,53,.5)}
 .lead-card.glow-google::after{content:"";position:absolute;inset:0;z-index:2;border-radius:14px;padding:2px;background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853,#4285F4);background-size:300% 100%;animation:shine 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
@@ -284,7 +285,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue)}
 @media(max-width:600px){.bl{grid-template-columns:minmax(0,1fr)}.lead-card.big{grid-column:auto;grid-row:auto}.kpis{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.medal,.medal span{animation:none}}
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
-.edu>div{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--s1)}
+.edu>div{overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--s1)}
 .edu .when{color:var(--mute);font-size:14px}
 .edu p{color:var(--soft);font-size:15px;margin-top:8px}
 .ecov{margin:-24px -24px 20px;aspect-ratio:16/8;border-radius:11px 11px 0 0;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
@@ -570,9 +571,9 @@ $('bl').innerHTML=`<article class="lead-card big rv glow-g"><div class="ph"><img
 <div class="chips" style="padding:0;margin-top:16px"><span>Operations</span><span>Partnerships</span><span>Commercialisation</span><span>Investor pitching</span><span>Social media growth</span></div></div></article>`+
 [['Mar 2023 – Aug 2024','High-Ticket Sales Specialist','HebboSites',{cv:['media/logos/hebbosites.png','#ffffff','lg'],gl:'glow-b'},['Generated <b class="money">$2,000+</b> in sales.','MENA-focused lead generation, cold calling, email outreach and consultative sales.','Worked with an international team on client acquisition and relationship management.']],
  ['AUB','Sponsorship and PR Officer','Google Developer Groups on Campus',{cv:['media/logos/gdg-aub.png','#ffffff','lg'],gl:'glow-google'},['Secured sponsorship and catering partnerships with local businesses.','Engaged alumni and supported technical events and industry outreach.']],
- ['Representing Türkiye · ECOSOC','Model UN Delegate','LAU Model United Nations',{cv:['media/photos/ecosoc.jpg','#000','pho','UN ECOSOC chamber · illustrative']},['Negotiation, coalition-building and policy advocacy on post-war recovery.']],
- ['Amjad High School','Public Speaker','Let\'s Tick The Talk',{cv:['media/photos/talk.jpg','#000','pho']},['A 10-minute talk on the psychology and neuroscience of flow state, to more than 450 attendees.']],
- ['AUB · completed','Volunteer','Red Room Makerspace',{cv:['media/logos/aub-w.png','#840232','lg']},['Interdisciplinary CAD-to-prototype development, fabrication and design iteration.']]
+ ['Representing Türkiye · ECOSOC','Model UN Delegate','LAU Model United Nations',{cv:['media/photos/ecosoc.jpg','#000','pho','UN ECOSOC chamber · illustrative'],gl:'glow-b'},['Negotiation, coalition-building and policy advocacy on post-war recovery.']],
+ ['Amjad High School','Public Speaker','Let\'s Tick The Talk',{cv:['media/photos/talk.jpg','#000','pho'],gl:'glow-r'},['A 10-minute talk on the psychology and neuroscience of flow state, to more than 450 attendees.']],
+ ['AUB · completed','Makerspace Member','Red Room Makerspace',{cv:['media/logos/aub-w.png','#840232','lg'],gl:'glow-r'},['Interdisciplinary CAD-to-prototype development, fabrication and design iteration.']]
 ].map(r=>{const ex=r.length>4?r[3]:{},li=r[r.length-1];return `<article class="lead-card rv ${ex.gl||''}">${COV(ex.cv)}<p class="role2">${esc(r[0])}</p><h3 style="margin-top:6px">${esc(r[1])}</h3><p class="org">${esc(r[2])}</p><ul>${li.map(x=>`<li>${x.includes('class="money"')?x:esc(x)}</li>`).join('')}</ul></article>`}).join('');
 
 /* ---------- skill orbit ---------- */
@@ -813,8 +814,8 @@ const P=[
   ov:'For the NASA Space Apps Challenge, our team combined planetary science, mathematical approximations and 3D modelling to investigate what makes a planet habitable.',hi:['Youth Talent Award.','Top 10 finalist.'],scope:'Competition project.'},
  {f:'build',t:'Stirling engine',s:'MECH 310: taking apart and rebuilding a working Stirling engine as a team.',cv:'stirling',lab:'● Real photo, animated',chips:['Thermodynamics','Hands-on'],
   ov:'For Thermodynamics, our team disassembled and reassembled a functional Stirling engine, examining its mechanical components and how external heat drives it.',hi:['Engine reassembled and running.'],scope:'Course team project. The cover is a photo of a model Stirling engine, not the course engine.',cr:'Cover photo: Claudio Minonzio, CC BY-SA 3.0 (via Wikimedia Commons).'},
- {f:'build',t:'Red Room Makerspace',s:'Volunteered at AUB\'s makerspace: CAD-to-prototype development, fabrication and design iteration.',cv:'cnc',logo:'media/logos/aub-w.png',lbg:'#840232',chips:['CAD','CNC','Fabrication'],
-  ov:'I volunteered at AUB\'s Red Room makerspace on interdisciplinary CAD-to-prototype development, fabrication and design iteration.',hi:['Completed.'],scope:''}
+ {f:'build',t:'Red Room Makerspace',s:'Member of AUB\'s makerspace: CAD-to-prototype development, fabrication and design iteration.',cv:'cnc',logo:'media/logos/aub-w.png',lbg:'#840232',chips:['CAD','CNC','Fabrication'],
+  ov:'As a member of AUB\'s Red Room makerspace, I worked on interdisciplinary CAD-to-prototype development, fabrication and design iteration.',hi:['Completed.'],scope:''}
 ];
 const cards=$('cards');
 const render=f=>{cards.innerHTML=P.map((p,i)=>({p,i})).filter(o=>f==='all'||o.p.f===f).map(({p,i})=>`<button class="card rv${i<2&&f==='all'?' wide':''}" data-i="${i}" type="button"><div class="pic">${p.img?`<img src="${p.img}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${p.vid}"></video><span class="play">▶ Hover to play</span>`:p.logo?`<div class="pic logo-cover" style="position:absolute;inset:0;background:${p.lbg}"><img src="${p.logo}" alt="" loading="lazy"></div>`:(CLIPS.has(p.cv)?`<video class="clip" muted loop playsinline preload="none" data-poster="media/clips/${p.cv}.jpg" data-clip="${p.cv}"></video><canvas class="hud" data-k="${p.cv}"></canvas><span class="live">${p.lab||'● 3D render'}</span>`:`<canvas data-cv="${p.cv}"></canvas><span class="live">● Live 3D</span>`)}</div><div class="body"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p>${p.vb?`<span class="vb">✓ Validated · ${esc(p.vb)}</span>`:''}<div class="chips">${p.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div><span class="more">View details →</span></div></button>`).join('');
