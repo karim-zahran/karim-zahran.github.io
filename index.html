@@ -123,7 +123,7 @@ section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
 .counts div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:20px}
 .counts strong{display:block;font:400 clamp(40px,5vw,56px)/1 "Instrument Serif",serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .counts span{color:var(--mute);font-size:14px}
-.counts strong,h2.gh{background:linear-gradient(90deg,#8fb0ff,#e6eeff,#4f7dff,#8fb0ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 12px rgba(79,125,255,.55))}
+.counts strong,h2.gh{padding:0 .06em .14em 0;line-height:1.2;background:linear-gradient(90deg,#8fb0ff,#e6eeff,#4f7dff,#8fb0ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 12px rgba(79,125,255,.55))}
 h2.gh.gold{background-image:linear-gradient(90deg,#ffe39a,#fff6d8,#e0b25a,#ffe39a);filter:drop-shadow(0 0 12px rgba(255,200,90,.5))}
 @media(prefers-reduced-motion:reduce){.counts strong,h2.gh{animation:none}}
 
@@ -268,6 +268,11 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue)}
 .links a,.links div{color:var(--blue2)!important}.links span{color:#9db4ff!important}.links a.ml{color:#9db4ff;text-decoration:none;min-height:0;padding:0;border:0;background:none;display:inline}
 .lead-card{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--s1);transition:border-color .25s}
 .lead-card:hover{border-color:#3d4660}
+.lead-card.glow-g{border-color:rgba(61,220,132,.7);box-shadow:0 0 0 1px rgba(61,220,132,.25),0 0 28px -4px rgba(61,220,132,.55)}
+.lead-card.glow-b{border-color:rgba(79,125,255,.75);box-shadow:0 0 0 1px rgba(79,125,255,.25),0 0 28px -4px rgba(79,125,255,.6)}
+.lead-card.glow-google{position:relative;border-color:transparent;box-shadow:0 0 26px -6px rgba(66,133,244,.55),0 0 26px -10px rgba(234,67,53,.5)}
+.lead-card.glow-google::after{content:"";position:absolute;inset:-1px;border-radius:14px;padding:2px;background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853,#4285F4);background-size:300% 100%;animation:shine 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.lead-card.glow-google::after{animation:none}}
 .lead-card.big{grid-column:span 2;grid-row:span 2;background:radial-gradient(80% 90% at 100% 0%,rgba(79,125,255,.14),transparent 60%),var(--s1)}
 .lead-card .role2{font-size:13px;color:var(--mute)}
 .lead-card .org{color:var(--blue2);font-size:15px;margin:4px 0 10px}
@@ -554,7 +559,7 @@ const AW=[
 $('aw').innerHTML=AW.map(a=>`<article class="award glow rv">${COV(a.cv)}<h3>${esc(a.t)}</h3><p class="who">${esc(a.w)}</p><p>${esc(a.d)}</p></article>`).join('');
 
 /* ---------- business and leadership ---------- */
-$('bl').innerHTML=`<article class="lead-card big rv"><div class="ph"><img src="media/photos/injaz.jpg" alt="SKEM presentation on the INJAZ Lebanon stage" loading="lazy" style="object-position:50% 55%"></div><p class="role2">Startup · INJAZ Lebanon</p><h3 style="font-size:clamp(24px,3vw,32px);margin-top:6px">Co-Founder and Chief Operating Officer, SKEM</h3><p class="org">Scientific Kits for Experimental Methods</p>
+$('bl').innerHTML=`<article class="lead-card big rv glow-g"><div class="ph"><img src="media/photos/injaz.jpg" alt="SKEM presentation on the INJAZ Lebanon stage" loading="lazy" style="object-position:50% 55%"></div><p class="role2">Startup · INJAZ Lebanon</p><h3 style="font-size:clamp(24px,3vw,32px);margin-top:6px">Co-Founder and Chief Operating Officer, SKEM</h3><p class="org">Scientific Kits for Experimental Methods</p>
 <div class="kpis"><div><strong class="money" data-to="1000" data-pre="$" data-suf="+">$1,000+</strong>Share investment secured</div><div><strong data-to="5000">5,000</strong>Instagram followers, plus leads and paying customers</div><div><strong>National</strong>Most Innovative Product Award, INJAZ Lebanon</div></div>
 <ul><li>Co-founded a STEM education startup making scientific kits aligned with the Lebanese Baccalaureate curriculum.</li><li>Led operations, partnerships and commercialisation, and pitched to investors.</li></ul>
 <div class="journey"><p class="jh">The SKEM journey</p><ol>
@@ -563,12 +568,12 @@ $('bl').innerHTML=`<article class="lead-card big rv"><div class="ph"><img src="m
 <li><b>Grow</b><span>5,000+ Instagram followers turned into leads and paying customers</span></li>
 <li><b>Win</b><span>INJAZ Lebanon's national Most Innovative Product Award</span></li></ol>
 <div class="chips" style="padding:0;margin-top:16px"><span>Operations</span><span>Partnerships</span><span>Commercialisation</span><span>Investor pitching</span><span>Social media growth</span></div></div></article>`+
-[['Mar 2023 – Aug 2024','High-Ticket Sales Specialist','HebboSites',{cv:['media/logos/hebbosites.png','#ffffff','lg']},['Generated <b class="money">$2,000+</b> in sales.','MENA-focused lead generation, cold calling, email outreach and consultative sales.','Worked with an international team on client acquisition and relationship management.']],
- ['AUB','Sponsorship and PR Officer','Google Developer Groups on Campus',{cv:['media/logos/gdg-aub.png','#ffffff','lg']},['Secured sponsorship and catering partnerships with local businesses.','Engaged alumni and supported technical events and industry outreach.']],
+[['Mar 2023 – Aug 2024','High-Ticket Sales Specialist','HebboSites',{cv:['media/logos/hebbosites.png','#ffffff','lg'],gl:'glow-b'},['Generated <b class="money">$2,000+</b> in sales.','MENA-focused lead generation, cold calling, email outreach and consultative sales.','Worked with an international team on client acquisition and relationship management.']],
+ ['AUB','Sponsorship and PR Officer','Google Developer Groups on Campus',{cv:['media/logos/gdg-aub.png','#ffffff','lg'],gl:'glow-google'},['Secured sponsorship and catering partnerships with local businesses.','Engaged alumni and supported technical events and industry outreach.']],
  ['Representing Türkiye · ECOSOC','Model UN Delegate','LAU Model United Nations',{cv:['media/photos/ecosoc.jpg','#000','pho','UN ECOSOC chamber · illustrative']},['Negotiation, coalition-building and policy advocacy on post-war recovery.']],
  ['Amjad High School','Public Speaker','Let\'s Tick The Talk',{cv:['media/photos/talk.jpg','#000','pho']},['A 10-minute talk on the psychology and neuroscience of flow state, to more than 450 attendees.']],
  ['AUB · completed','Volunteer','Red Room Makerspace',{cv:['media/logos/aub-w.png','#840232','lg']},['Interdisciplinary CAD-to-prototype development, fabrication and design iteration.']]
-].map(r=>{const ex=r.length>4?r[3]:{},li=r[r.length-1];return `<article class="lead-card rv">${COV(ex.cv)}<p class="role2">${esc(r[0])}</p><h3 style="margin-top:6px">${esc(r[1])}</h3><p class="org">${esc(r[2])}</p><ul>${li.map(x=>`<li>${x.includes('class="money"')?x:esc(x)}</li>`).join('')}</ul></article>`}).join('');
+].map(r=>{const ex=r.length>4?r[3]:{},li=r[r.length-1];return `<article class="lead-card rv ${ex.gl||''}">${COV(ex.cv)}<p class="role2">${esc(r[0])}</p><h3 style="margin-top:6px">${esc(r[1])}</h3><p class="org">${esc(r[2])}</p><ul>${li.map(x=>`<li>${x.includes('class="money"')?x:esc(x)}</li>`).join('')}</ul></article>`}).join('');
 
 /* ---------- skill orbit ---------- */
 const RINGS=[{r:.17,d:60,s:['Thermodynamics','Fluid mechanics','Heat transfer']},{r:.31,d:85,s:['Rocket propulsion','Aerodynamics','Compressible flow','CFD','Gas dynamics']},{r:.45,d:110,s:['ANSYS Fluent','SolidWorks','Flight dynamics','Machine learning','MATLAB','Orbital mechanics']}];
