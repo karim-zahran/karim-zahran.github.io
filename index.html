@@ -26,7 +26,7 @@
    COLOUR near-black #08090b ground, white ink, flight blue #4f7dff working colour, ember #ff6a2b only for engine fire
    TYPE   Inter Tight display, Inter text, Instrument Serif italic for numerals and the monogram
    LAYOUT full-bleed 3D hero with title in its quiet left corner; numbered sections; cards open a detail sheet; stacks on phones */
-:root{color-scheme:dark;--bg:#08090b;--s1:#101217;--s2:#161922;--line:#23262f;--ink:#eef0f4;--mute:#9aa1ad;--soft:#c9ced8;--blue:#4f7dff;--blue2:#8fb0ff;--fire:#ff6a2b}
+:root{color-scheme:dark;--bg:#08090b;--s1:#101217;--s2:#161922;--line:#23262f;--ink:#eef0f4;--mute:#b4bac5;--soft:#c9ced8;--blue:#4f7dff;--blue2:#8fb0ff;--fire:#ff6a2b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -79,11 +79,15 @@ nav.top a:hover::after,nav.top a.on::after{right:0}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn:hover{border-color:var(--blue2);transform:translateY(-1px)}
 .btn.fire{border-color:rgba(255,106,43,.6)}
+.btn.cvb{background:linear-gradient(135deg,#ffd76a,#f5a623);border-color:#ffd76a;color:#1a1204;font-weight:700;box-shadow:0 0 0 1px rgba(255,215,106,.35),0 6px 28px rgba(245,166,35,.45);animation:cvg 2.8s ease-in-out infinite}
+.btn.cvb:hover{border-color:#fff0b8;box-shadow:0 0 0 1px rgba(255,240,184,.6),0 8px 36px rgba(245,166,35,.7)}
+@keyframes cvg{50%{box-shadow:0 0 0 1px rgba(255,215,106,.5),0 6px 40px rgba(245,166,35,.7)}}
+@media(prefers-reduced-motion:reduce){.btn.cvb{animation:none}}
 .btn.fire:hover{border-color:var(--fire)}
 .tele{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:30px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .tele b{color:var(--ink);font:600 18px "Inter Tight",sans-serif;display:block;white-space:nowrap}
 .tele .ev b{color:var(--fire)}
-.tele small{display:block;width:100%;font-size:12px;color:#6d7482}
+.tele small{display:block;width:100%;font-size:13px;color:#a3a9b5}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .strip div{padding:20px 18px 20px 0;color:var(--mute);font-size:14px}
 .strip div+div{padding-left:18px;border-left:1px solid var(--line)}
@@ -129,11 +133,13 @@ section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
 .cov img.sq{max-height:62%;max-width:62%}
 .cov img.pho{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .award:hover .cov img,.lead-card:hover .cov img{transform:scale(1.05)}
-.cov .tag{position:absolute;left:10px;bottom:10px;font-size:11px;color:#e8ecf5;background:rgba(8,9,11,.6);border-radius:8px;padding:2px 8px}
+.cov .tag{position:absolute;left:10px;bottom:10px;font-size:12px;color:#e8ecf5;background:rgba(8,9,11,.6);border-radius:8px;padding:2px 8px}
 .job .per{color:var(--mute);font-size:14px;margin:-4px 0 10px}
+.job .meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:-4px 0 12px}
+.job .meta span{font-size:13.5px;color:#dfe4ee;background:var(--s2);border:1px solid #2c303b;border-radius:8px;padding:3px 10px}
 .card .pic.logo-cover img{object-fit:contain;padding:12% 14%;box-sizing:border-box}
 .dl .hdr.logo-cover{display:flex;align-items:center;justify-content:center}.dl .hdr.logo-cover img{max-width:62%;max-height:62%;object-fit:contain}
-.credit{font-size:12px;color:var(--mute);margin-top:8px}
+.credit{font-size:13px;color:var(--mute);margin-top:8px}
 .job .org{color:var(--blue2);font-size:15px;margin:4px 0 10px}
 .job ul{margin:0;padding-left:1.1em;color:var(--soft);font-size:15px}
 .st{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:1px 8px;margin-left:8px;vertical-align:3px}
@@ -155,13 +161,20 @@ section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
 .card .pic video{opacity:0;transition:opacity .3s}
 .card:hover .pic video.on{opacity:1}
 .card .pic .play{position:absolute;right:12px;bottom:12px;font-size:12px;font-weight:600;background:rgba(8,9,11,.75);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:3px 10px}
-.card .pic .live{position:absolute;left:12px;top:12px;font-size:11px;font-weight:600;color:#cfd8ff;background:rgba(8,9,11,.6);border-radius:10px;padding:2px 8px}
+.card .pic .live{position:absolute;left:12px;top:12px;font-size:12px;font-weight:600;color:#cfd8ff;background:rgba(8,9,11,.6);border-radius:10px;padding:2px 8px}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card .n{font-family:"Instrument Serif",serif;font-style:italic;color:var(--blue2);font-size:18px}
 .card p{color:var(--mute);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.chips span{font-size:12px;padding:2px 9px;border-radius:10px;background:var(--s2);color:var(--soft);border:1px solid var(--line)}
+.chips span{font-size:13px;padding:2px 9px;border-radius:10px;background:var(--s2);color:var(--soft);border:1px solid var(--line)}
 .more{color:var(--blue2);font-size:14px;font-weight:600;margin-top:6px}
+.vb{align-self:flex-start;font-size:13px;font-weight:600;color:#7ef0b0;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.35);border-radius:8px;padding:3px 10px;margin-top:2px;text-shadow:0 0 12px rgba(61,220,132,.45)}
+.vt{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.vt table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.vt th{text-align:left;font-weight:600;color:#c9ced8;background:var(--s2);padding:10px 12px}
+.vt td{padding:10px 12px;border-top:1px solid var(--line);color:#e3e6ec;font-variant-numeric:tabular-nums}
+.vt td.d{color:#7ef0b0;font-weight:600}
+@media(max-width:600px){.vt table{min-width:0}.vt thead{display:none}.vt tr{display:block;padding:10px 12px;border-top:1px solid var(--line)}.vt tr:first-child{border-top:0}.vt td{display:flex;justify-content:space-between;gap:14px;border:0;padding:3px 0;text-align:right}.vt td::before{content:attr(data-l);color:#a3a9b5;text-align:left;flex:none}.vt td:first-child{display:block;text-align:left;font-weight:600;padding-bottom:6px}.vt td:first-child::before{display:none}}
 
 dialog{border:1px solid var(--line);background:var(--s1);color:var(--ink);border-radius:16px;padding:0;width:min(920px,calc(100vw - 32px));max-height:calc(100dvh - 48px)}
 dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
@@ -288,9 +301,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 footer .mono{font-size:24px;margin:0}
 @media(max-width:900px){.about,.head,.contact,.lab,.skgrid{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){padding-left:0;border-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:1000px){nav.top{display:none}.burger{display:block}}
-@media(max-width:760px){.hero .wrap{padding-top:52svh}.hero .shade{background:linear-gradient(0deg,rgba(8,9,11,.97) 0%,rgba(8,9,11,.85) 45%,rgba(8,9,11,0) 62%)!important}nav.top{display:none}.burger{display:block}.job{grid-template-columns:minmax(0,1fr)}.lgt{margin:-22px -24px 4px;border-radius:11px 11px 0 0;min-height:110px;border-right:0;border-bottom:1px solid var(--line)}.lgt img{max-width:230px}.hero .shade{background:linear-gradient(0deg,rgba(8,9,11,.96) 0%,rgba(8,9,11,.7) 55%,rgba(8,9,11,.1) 100%)}
+@media(max-width:760px){.hero .wrap{padding-top:19svh}.hero .shade{background:linear-gradient(0deg,rgba(8,9,11,.97) 0%,rgba(8,9,11,.88) 62%,rgba(8,9,11,.35) 82%,rgba(8,9,11,0) 92%)!important}.hero .role{font-size:14px}.hero .tagline{font-size:16px}.hero .btns .btn{min-height:44px;padding:0 16px}nav.top{display:none}.burger{display:block}.job{grid-template-columns:minmax(0,1fr)}.lgt{margin:-22px -24px 4px;border-radius:11px 11px 0 0;min-height:110px;border-right:0;border-bottom:1px solid var(--line)}.lgt img{max-width:230px}.hero .shade{background:linear-gradient(0deg,rgba(8,9,11,.96) 0%,rgba(8,9,11,.7) 55%,rgba(8,9,11,.1) 100%)}
 dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92dvh}.dl{max-height:92dvh}.out{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.path{padding-left:30px}.path .rail{left:6px}.path .ship{left:-7px}.job::before{left:-29px}.orbit .ring .sat span{font-size:12px;padding:3px 8px}}
+@media(max-width:520px){.path{padding-left:30px}.path .rail{left:6px}.path .ship{left:-7px}.job::before{left:-29px}.orbit .ring .sat span{font-size:11.5px;padding:3px 8px}.orbit{width:74%}}
+html,body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit .ring,.orbit .ring .sat span,.badge::before{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -318,7 +332,7 @@ dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;m
     <p class="role">Mechanical Engineering Undergraduate · Aerospace Research &amp; Computational Engineering</p>
     <h1>Karim<br><span class="ser">El Zahran</span></h1>
     <p class="tagline">International researcher with TU Delft and the University of Salford. I work on UAV aerodynamics and rocket propulsion, and I write my own solvers to see what happens inside engines.</p>
-    <div class="btns"><a class="btn pri" href="#projects">View my work</a><button class="btn fire" type="button" id="stage">Watch hot staging</button><a class="btn" href="#contact">Get in touch</a></div>
+    <div class="btns"><a class="btn cvb" href="media/Karim_El_Zahran_CV.pdf" download="Karim_El_Zahran_CV.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download CV</a><a class="btn pri" href="#projects">View my work</a><button class="btn fire" type="button" id="stage">Watch hot staging</button><a class="btn" href="#contact">Get in touch</a></div>
     <div class="tele" aria-live="off">
       <div>Vehicle<b>Falcon Heavy</b></div><div>Engines<b>27 Merlin</b></div><div>Liftoff thrust<b>22,819 kN</b></div><div class="ev">Mission<b>Demo · Feb 2018</b></div>
       <small>Real photo: SpaceX, CC0, gently animated. Not my hardware; my own rocket work is below.</small>
@@ -379,7 +393,7 @@ dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;m
 <section id="lab">
   <div class="wrap">
     <p class="eb"><i>04</i>Flight lab</p>
-    <div class="head"><h2>Put a shock in my nozzle</h2><p>The converging–diverging nozzle from my C++17 solver project, live. Lower the back pressure and watch the flow choke, a normal shock walk down the diverging section and out of the exit, and the jet turn into shock diamonds.</p></div>
+    <div class="head"><h2>Interactive Supersonic Nozzle Simulator</h2><p>The converging–diverging nozzle from my C++17 solver project, live. Lower the back pressure and watch the flow choke, a normal shock walk down the diverging section and out of the exit, and the jet turn into shock diamonds.</p></div>
     <div class="lab rv">
       <div>
         <label for="pb">Back pressure p<sub>b</sub>/p<sub>0</sub> <span id="pbv"></span></label>
@@ -448,7 +462,7 @@ dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;m
   <div class="wrap">
     <p class="eb"><i>09</i>Contact</p>
     <div class="contact rv">
-      <div><h2 class="big">Get in <span class="ser">touch</span></h2><p style="color:var(--mute);margin-top:18px;max-width:48ch">I'm looking for a Summer 2027 research or R&amp;D internship in flight sciences, CFD or aerospace engineering. If you work on these problems, I'd like to hear from you.</p></div>
+      <div><h2 class="big">Get in <span class="ser">touch</span></h2><p style="color:var(--mute);margin-top:18px;max-width:48ch">I'm looking for a Summer 2027 research or R&amp;D internship in flight sciences, CFD or aerospace engineering. If you work on these problems, I'd like to hear from you.</p><p style="margin-top:22px"><a class="btn cvb" href="media/Karim_El_Zahran_CV.pdf" download="Karim_El_Zahran_CV.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a></p></div>
       <div class="links" id="links"></div>
     </div>
   </div>
@@ -489,19 +503,19 @@ const watchRv=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>ioR.obse
 /* ---------- experience ---------- */
 const XP=[
  {g:'International research'},
- {w:'Ongoing',s:'now',t:'Researcher, UAV Aerodynamics',o:'University of Salford, UK (remote) · Supervisor: Dr. Yunus Gövdeli',lg:'media/logos/salford.png',bg:'#c8102e',d:['Investigating tilt-wing UAV aerodynamics during the hover-to-forward-flight transition, to characterise aerodynamic loads across wing-tilt angles; completed a literature review and 3D CAD model.','Developing a CFD framework to complement wind-tunnel tests and generate force and moment data for MATLAB flight-dynamics modelling, progressing from fixed-angle steady simulations to planned transient wing-motion studies on AUB HPC resources.']},
- {w:'Ongoing',s:'now',t:'Researcher, Vehicle Dynamics and Thermal Modelling',o:'TU Delft, Netherlands (remote) · With Dr. Ibrahim Diab and Yiannis Tsitouridis',lg:'media/logos/tudelft-w.svg',bg:'#00a6d6',d:['Developing Python and MATLAB vehicle models for station-to-station motion and traction power demand in urban rail; leading an AUB student team in the collaboration.','Studying metro-car thermal loads, passenger heat gains and HVAC demand for integration into traction-grid power-flow simulations.']},
+ {w:'Ongoing',s:'now',t:'Researcher, UAV Aerodynamics',o:'University of Salford, UK (remote)',sv:'Supervisor: Dr. Yunus Gövdeli',lg:'media/logos/salford.png',bg:'#c8102e',d:['Investigating tilt-wing UAV aerodynamics during the hover-to-forward-flight transition, to characterise aerodynamic loads across wing-tilt angles; completed a literature review and 3D CAD model.','Developing a CFD framework to complement wind-tunnel tests and generate force and moment data for MATLAB flight-dynamics modelling, progressing from fixed-angle steady simulations to planned transient wing-motion studies on AUB HPC resources.']},
+ {w:'Ongoing',s:'now',t:'Researcher, Vehicle Dynamics and Thermal Modelling',o:'TU Delft, Netherlands (remote)',sv:'Supervisors: Dr. Ibrahim Diab and Yiannis Tsitouridis',lg:'media/logos/tudelft-w.svg',bg:'#00a6d6',d:['Developing Python and MATLAB vehicle models for station-to-station motion and traction power demand in urban rail; leading an AUB student team in the collaboration.','Studying metro-car thermal loads, passenger heat gains and HVAC demand for integration into traction-grid power-flow simulations.']},
  {g:'Aerospace engineering and research'},
  {w:'Ongoing',s:'now',t:'Aerodynamics Engineer, Spearhead UAV Project',o:'Arrow',lg:'media/logos/arrow-w.svg',lgc:'sq',bg:'#475ff7',d:['Contributing to the aerodynamic engineering workstream of the Spearhead drone development project.']},
  {w:'Ongoing',s:'now',t:'Propulsion Engineer, Liquid Rocket Engine Team',o:'Lebanese Aerospace and Automotive Society (LAAS), AUB',lg:'media/logos/laas.png',bg:'linear-gradient(120deg,#123a9c,#2f6bea)',d:['Contributing to fluid-flow analysis and CFD for the pressure-feed workstream, including ethanol-line flow studies and support for thermal analysis with SolidWorks Flow Simulation and analytical calculations.']},
- {w:'Ongoing',s:'now',t:'Research Volunteer, Hybrid Rocket Engine',o:'AUB Micro Fluids & Micro Heat Transfer Lab · Supervisor: Dr. Wael Itani',lg:'media/logos/aub-w.png',bg:'#840232',d:['Joined a senior engineering project team as a second-year student, contributing to hybrid rocket engine research and design.']},
- {w:'Completed',s:'done',t:'Undergraduate Researcher, Physics-Guided Thermography',o:'AUB Department of Mechanical Engineering · Supervisor: Dr. Samir Mustapha',lg:'media/logos/aub-w.png',bg:'#840232',d:['Designed and CNC-machined a controlled-depth validation specimen, and successfully induced controlled corrosion with a galvanostat-driven accelerated-corrosion cell.','Aimed at feeding transient thermal-imaging data into a physics-informed ML model built on the heat equation, for quantitative subsurface corrosion detection. Earlier work explored SWIR hyperspectral imaging of moisture ingress in CFRP.']},
+ {w:'Ongoing',s:'now',t:'Research Volunteer, Hybrid Rocket Engine',o:'AUB Micro Fluids & Micro Heat Transfer Lab',sv:'Supervisor: Dr. Wael Itani',lg:'media/logos/aub-w.png',bg:'#840232',d:['Joined a senior engineering project team as a second-year student, contributing to hybrid rocket engine research and design.']},
+ {w:'Fall 2026',s:'done',t:'Undergraduate Researcher, Physics-Guided Thermography',o:'AUB Department of Mechanical Engineering',sv:'Supervisor: Dr. Samir Mustapha',lg:'media/logos/aub-w.png',bg:'#840232',d:['Designed and CNC-machined a controlled-depth validation specimen, and successfully induced controlled corrosion with a galvanostat-driven accelerated-corrosion cell.','Aimed at feeding transient thermal-imaging data into a physics-informed ML model built on the heat equation, for quantitative subsurface corrosion detection. Earlier work explored SWIR hyperspectral imaging of moisture ingress in CFRP.']},
  {g:'Industry'},
  {w:'Winter 2026–27',s:'soon',t:'Incoming Mechanical Engineering Intern',o:'M. Ezzat Jallad & Fils, Caterpillar authorized dealer, Lebanon',lg:'media/logos/jallad.png',bg:'#16181e',d:['Accepted for a winter internship covering diesel engines, hydraulic systems, heavy machinery and power generation.']},
  {w:'Incoming',s:'soon',t:'Incoming Mechanical Engineering Intern',o:'Middle East Design Services (MEDS), Lebanon',lg:'media/logos/meds-w.png',bg:'#0d0d0f',d:['Accepted for an internship at a multidisciplinary engineering consultancy for mechanical, electrical and plumbing (MEP) design.','Expected focus: HVAC design, including cooling-load calculations with Carrier HAP and ASHRAE methods.']}
 ];
 const stl={now:'Ongoing',done:'Completed',soon:'Incoming'};
-$('xp').innerHTML=XP.map(j=>j.g?`<p class="grp">${esc(j.g)}</p>`:`<article class="job rv"><div class="lgt ${j.lgc||''}" style="background:${j.bg||'#fff'}">${j.lg?`<img loading="lazy" decoding="async" src="${j.lg}" alt="${esc(j.o.split(/[,·(]/)[0].trim())} logo">`:`<span class="when">${esc(j.w)}</span>`}</div><div><h3>${esc(j.t)}<span class="st ${j.s}">${stl[j.s]}</span></h3><p class="org">${esc(j.o)}</p>${Object.values(stl).includes(j.w)?'':`<p class="per">${esc(j.w)}</p>`}<ul>${j.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
+$('xp').innerHTML=XP.map(j=>j.g?`<p class="grp">${esc(j.g)}</p>`:`<article class="job rv"><div class="lgt ${j.lgc||''}" style="background:${j.bg||'#fff'}">${j.lg?`<img loading="lazy" decoding="async" src="${j.lg}" alt="${esc(j.o.split(/[,·(]/)[0].trim())} logo">`:`<span class="when">${esc(j.w)}</span>`}</div><div><h3>${esc(j.t)}<span class="st ${j.s}">${stl[j.s]}</span></h3><p class="org">${esc(j.o)}</p>${j.sv||!Object.values(stl).includes(j.w)?`<p class="meta">${j.sv?`<span>${esc(j.sv)}</span>`:''}${Object.values(stl).includes(j.w)?'':`<span>${esc(j.w)}</span>`}</p>`:''}<ul>${j.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
 
 /* ---------- honours ---------- */
 
@@ -734,23 +748,23 @@ const P=[
   ov:'Some rockets fire their upper-stage engine while it is still attached to the booster. The exhaust slams into the booster\'s roof, escapes through vents in the interstage and pushes the stages apart. I wrote an axisymmetric compressible-flow solver to watch that happen, then rendered it together with a 3D ascent to staging.',
   nums:[['57 km','Staging altitude, Mach 7.6'],['~4 bar','On the booster dome, 11,000× ambient'],['~640 kN','Push on the booster vs 520 kN thrust'],['0.62 s','To an 8 m gap']],
   hi:['Exhaust leaves the nozzle at about Mach 4.5 and hits the booster dome half a metre away at about 4 bar.','Trapped in the interstage, it bursts out through the vents and balloons past 25 m wide in 12 ms.','While attached, the booster is pushed harder than the engine\'s own thrust, because the trapped gas acts like a piston.','At an 8 m gap the flame still pushes on the booster with about 310 kN.'],
-  val:'On a standard underexpanded jet, the solver places the Mach disk within 2–5 % of the Ashkenas & Sherman correlation.',fig:['media/hs-sequence.jpg','Slices through the rocket axis 0.3, 1.5, 4 and 12 ms after ignition, exhaust coloured by temperature.'],
+  vb:'Mach disk within 2–5 % of correlation',vt:[['Mach-disk position, sonic jet, p₀/pₐ = 20','3.06 D','3.00 D (Ashkenas & Sherman)','+2 %'],['Mach-disk position, sonic jet, p₀/pₐ = 50','4.50 D','4.74 D (Ashkenas & Sherman)','−5 %'],['Centreline Mach number at x/D = 2','3.77','3.72 (source-flow fit)','+1.3 %']],fig:['media/hs-sequence.jpg','Slices through the rocket axis 0.3, 1.5, 4 and 12 ms after ignition, exhaust coloured by temperature.'],
   scope:'A generic vehicle with illustrative numbers, not any real rocket. Axisymmetric, single gas, inviscid. The 3D shots are visualisation; the cross-sections are the simulation.'},
  {f:'sim',t:'Rotating detonation engine simulator',gh:'https://github.com/karim-zahran/rotating-detonation-engine',s:'An engine that burns with a shock wave instead of a flame. A 2D hydrogen–air RDE solver with the ring cut open and laid flat.',img:'media/rde.jpg',vid:'media/rde.mp4',chips:['Python','Numba','Reactive Euler','Cantera'],
   ov:'A rotating detonation engine burns its fuel in a detonation wave that runs around a ring thousands of times a second. I wrote a 2D reactive-flow solver of the unrolled annulus: HLLC fluxes to capture the shocks, a one-step reaction calibrated to the Chapman–Jouguet speed from Cantera, and injectors that only open when the pressure above them drops below the plenum.',
   nums:[['1,790 m/s','Wave speed, ~91 % of CJ'],['~9,000','Laps of the 64 mm ring per second'],['1, 2, 4','Wave counts the ring sustained'],['0.2 %','Error vs exact shock tube']],
   hi:['One ignition, then a self-sustaining detonation that laps the ring about 9,000 times a second.','The structure from published RDE simulations appears: a fresh-fuel triangle ahead of the wave, an oblique shock behind it, injectors blocked right after it passes.','At higher plenum pressure the ring held 2 and 4 waves; with 6, they all died out.'],
-  val:'Checked against an exact shock-tube solution (0.2 % error) and a 1D detonation (1,988 vs 1,969 m/s CJ speed).',fig:['media/rde-modes.jpg','Injector-wall pressure over time at a 40 atm plenum. Each bright stripe is a detonation wave.'],
+  vb:'CJ speed within 1.0 %, Sod within 0.2 %',vt:[['Sod shock tube','—','Exact Riemann solution','0.21 %'],['1D H₂–air detonation speed','1,988 m/s','1,969 m/s CJ (Cantera)','+1.0 %'],['1D peak pressure','23.9 atm','28.3 atm ZND spike','−16 % (under-resolved on 0.5 mm grid)'],['2D single-wave speed','1,786 m/s','1,969 m/s CJ','91 % of CJ']],fig:['media/rde-modes.jpg','Injector-wall pressure over time at a 40 atm plenum. Each bright stripe is a detonation wave.'],
   scope:'2D, inviscid, premixed, one-step chemistry. It shows how the waves behave, not how much thrust an engine makes.'},
  {f:'sim',t:'PropellerLab: C++17 rotor hover model',s:'A blade-element model with momentum-theory inflow comparing three chord distributions at 4.80 N of thrust.',img:'media/propeller.jpg',vid:'media/propeller.mp4',chips:['C++17','Blade-element theory','STEP models'],gh:1,
   ov:'A blade-element model with momentum-theory inflow for a 254 mm rotor. I compared three chord distributions (tip chord ×0.90, ×1.00, ×1.10 over the outer 30 % of the radius) at the same 4.80 N of thrust, and evaluated RPM, torque and shaft power.',
   nums:[['6,666 → 6,587','rpm, narrow to wide tip'],['0.08 W','Power spread across designs'],['14.5–17.6 %','RPM over-prediction vs 4 test points'],['3','Parametric STEP models']],
   hi:['The wider tip spins slower but needs more torque, so shaft power barely moves.','The 0.08 W spread is too small to establish an efficiency advantage for any design.'],
-  val:'Benchmarked RPM against four test points: the model over-predicts by 14.5–17.6 %.',scope:'A numerical model, not a physical blade test.'},
+  vb:'Benchmarked against 4 test points',vt:[['Hover RPM at the same thrust, 4 test points','Model','Measured','+14.5 to +17.6 %']],scope:'A numerical model, not a physical blade test.'},
  {f:'sim',t:'Shock in a converging–diverging nozzle',s:'A C++17 axisymmetric finite-volume Euler solver, run at four back pressures with a three-grid shock study.',cv:'nozzle',chips:['C++17','Finite volume','Compressible flow'],gh:1,
   ov:'I implemented an axisymmetric finite-volume Euler solver in C++17 and ran a converging–diverging nozzle at four back pressures, with a three-grid study of where the normal shock sits.',
   nums:[['4','Back pressures'],['3','Grid levels'],['0.14 mm','Shock-location gap vs theory, finest grid']],
-  hi:['Computed shock location compared with quasi-one-dimensional theory.','Model assumptions and limitations documented.'],val:'Finest grid places the shock 0.14 mm from quasi-1D theory.',scope:'Inviscid Euler equations; no boundary-layer effects.'},
+  hi:['Computed shock location compared with quasi-one-dimensional theory.','Model assumptions and limitations documented.'],vb:'Shock 0.14 mm from theory, 3-grid study',vt:[['Normal-shock location, finest of 3 grids','C++17 solver','Quasi-1D theory','0.14 mm']],scope:'Inviscid Euler equations; no boundary-layer effects.'},
  {f:'sim',t:'Two-stage rocket trajectory analysis',s:'Orbital energy, angular momentum, perigee and apogee from recorded ascent data, in Python.',cv:'orbit',img:'media/orbit-ascent.jpg',vid:'media/orbit-ascent.mp4',chips:['Python','Orbital mechanics'],gh:1,
   ov:'I analysed recorded ascent data of a two-stage rocket in Python: orbital energy and angular momentum after cutoff, then the orbit they imply, and produced a trajectory visualisation.',
   nums:[['138 km','Perigee'],['171 km','Apogee']],hi:['Trajectory visualisation of the ascent and resulting orbit.'],scope:'Idealised gravity-only model after engine cutoff.'},
@@ -775,7 +789,7 @@ const P=[
   ov:'I volunteered at AUB\'s Red Room makerspace on interdisciplinary CAD-to-prototype development, fabrication and design iteration.',hi:['Completed.'],scope:''}
 ];
 const cards=$('cards');
-const render=f=>{cards.innerHTML=P.map((p,i)=>({p,i})).filter(o=>f==='all'||o.p.f===f).map(({p,i})=>`<button class="card rv${i<2&&f==='all'?' wide':''}" data-i="${i}" type="button"><div class="pic">${p.img?`<img src="${p.img}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${p.vid}"></video><span class="play">▶ Hover to play</span>`:p.logo?`<div class="pic logo-cover" style="position:absolute;inset:0;background:${p.lbg}"><img src="${p.logo}" alt="" loading="lazy"></div>`:(CLIPS.has(p.cv)?`<video class="clip" muted loop playsinline preload="none" poster="media/clips/${p.cv}.jpg" data-clip="${p.cv}"></video><canvas class="hud" data-k="${p.cv}"></canvas><span class="live">${p.lab||'● 3D render'}</span>`:`<canvas data-cv="${p.cv}"></canvas><span class="live">● Live 3D</span>`)}</div><div class="body"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="chips">${p.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div><span class="more">View details →</span></div></button>`).join('');
+const render=f=>{cards.innerHTML=P.map((p,i)=>({p,i})).filter(o=>f==='all'||o.p.f===f).map(({p,i})=>`<button class="card rv${i<2&&f==='all'?' wide':''}" data-i="${i}" type="button"><div class="pic">${p.img?`<img src="${p.img}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${p.vid}"></video><span class="play">▶ Hover to play</span>`:p.logo?`<div class="pic logo-cover" style="position:absolute;inset:0;background:${p.lbg}"><img src="${p.logo}" alt="" loading="lazy"></div>`:(CLIPS.has(p.cv)?`<video class="clip" muted loop playsinline preload="none" poster="media/clips/${p.cv}.jpg" data-clip="${p.cv}"></video><canvas class="hud" data-k="${p.cv}"></canvas><span class="live">${p.lab||'● 3D render'}</span>`:`<canvas data-cv="${p.cv}"></canvas><span class="live">● Live 3D</span>`)}</div><div class="body"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p>${p.vb?`<span class="vb">✓ Validated · ${esc(p.vb)}</span>`:''}<div class="chips">${p.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div><span class="more">View details →</span></div></button>`).join('');
  cards.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',()=>openP(+c.dataset.i));const v=c.querySelector('video');
   if(v){const on=()=>{if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add('on')).catch(()=>{})},off=()=>{v.pause();v.classList.remove('on')};c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off);c.addEventListener('focus',on);c.addEventListener('blur',off)}});
  cards.querySelectorAll('canvas[data-cv]').forEach(cv=>makeCover(cv,cv.dataset.cv));cards.querySelectorAll('video.clip').forEach(v=>ioV.observe(v));cards.querySelectorAll('canvas.hud').forEach(addHud);watchRv()};
@@ -790,7 +804,7 @@ const openP=i=>{const p=P[i];
  <h4>Overview</h4><p style="color:#d0d4dc">${esc(p.ov)}</p>
  ${p.nums?`<div class="nums">${p.nums.map(n=>`<div><strong>${esc(n[0])}</strong>${esc(n[1])}</div>`).join('')}</div>`:''}
  <h4>Highlights</h4><ul>${p.hi.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
- ${p.val?`<h4>How I checked it</h4><p style="color:#d0d4dc">${esc(p.val)}</p>`:''}
+ ${p.vt?`<h4>Validation</h4><div class="vt"><table><thead><tr><th>Check</th><th>Mine</th><th>Reference</th><th>Difference</th></tr></thead><tbody>${p.vt.map(r=>`<tr><td data-l="Check">${esc(r[0])}</td><td data-l="Mine">${esc(r[1])}</td><td data-l="Reference">${esc(r[2])}</td><td data-l="Difference" class="d">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`:p.val?`<h4>How I checked it</h4><p style="color:#d0d4dc">${esc(p.val)}</p>`:''}
  ${p.fig?`<figure class="fig"><img src="${p.fig[0]}" alt="" loading="lazy"><figcaption>${esc(p.fig[1])}</figcaption></figure>`:''}
  ${p.scope?`<p class="scope"><b>Limits.</b> ${esc(p.scope)}</p>`:''}${p.cr?`<p class="credit">${esc(p.cr)}</p>`:''}
  ${(p.gh||p.vid)&&p.f==='sim'?`<div class="btns"><a class="btn pri" href="${esc(typeof p.gh==='string'?p.gh:GITHUB)}" target="_blank" rel="noopener">${typeof p.gh==='string'?'View the source code on GitHub ↗':'See my code on GitHub ↗'}</a></div>`:''}</div>`;
