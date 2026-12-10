@@ -264,6 +264,12 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue)}
 .edu>div{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--s1)}
 .edu .when{color:var(--mute);font-size:14px}
 .edu p{color:var(--soft);font-size:15px;margin-top:8px}
+.ecov{margin:-24px -24px 20px;aspect-ratio:16/8;border-radius:11px 11px 0 0;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.ecov img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform .6s}
+.edu>div:hover .ecov img{transform:scale(1.04)}
+.ecov .tag{position:absolute;left:10px;bottom:10px;font-size:12px;color:#e8ecf5;background:rgba(8,9,11,.6);border-radius:8px;padding:2px 8px}
+.ecov.amjad{display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 30% 20%,#1f3a7a,#0b1430 70%)}
+.ecov.amjad span{font:italic 400 clamp(26px,3vw,36px) "Instrument Serif",serif;color:#e9eeff;text-shadow:0 0 24px rgba(143,176,255,.5)}
 .medals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .medals span{font-size:13px;padding:4px 10px;border-radius:12px;background:rgba(79,125,255,.12);color:var(--blue2);border:1px solid rgba(79,125,255,.3)}
 
@@ -435,8 +441,8 @@ html,body{overflow-x:clip}
     <p class="eb"><i>07</i>Education</p>
     <div class="head"><h2>Academic background</h2><p>Honours, coursework and where it started.</p></div>
     <div class="edu rv">
-      <div><p class="when">2025 – expected June 2029</p><h3 style="margin-top:6px">B.E. Mechanical Engineering</h3><p>American University of Beirut, Maroun Semaan Faculty of Engineering and Architecture.</p><div class="medals"><span>Dean's Honor List</span><span>AUB Honor Society</span><span>Merit Recipient</span></div><p style="margin-top:14px">Coursework: Thermodynamics, Dynamics, Engineering Materials, Differential Equations, Linear Algebra.</p></div>
-      <div><p class="when">Before AUB</p><h3 style="margin-top:6px">Lebanese Baccalaureate, General Sciences</h3><div class="medals"><span>Grade: 92 / 100</span></div><p style="margin-top:14px">Professional engagement: attended the ASHRAE 2026 conference at AUB.</p></div>
+      <div><div class="ecov"><img src="media/photos/aub-college-hall.jpg" alt="College Hall at the American University of Beirut" loading="lazy" decoding="async"><span class="tag">College Hall, AUB · Photo: marviikad, CC BY-SA 2.0</span></div><p class="when">2025 – expected June 2029</p><h3 style="margin-top:6px">B.E. Mechanical Engineering</h3><p>American University of Beirut, Maroun Semaan Faculty of Engineering and Architecture.</p><div class="medals"><span>Dean's Honor List</span><span>AUB Honor Society</span><span>Merit Recipient</span></div><p style="margin-top:14px">Coursework: Thermodynamics, Dynamics, Engineering Materials, Differential Equations, Linear Algebra.</p></div>
+      <div><div class="ecov amjad"><span>Amjad High School</span></div><p class="when">Before AUB</p><h3 style="margin-top:6px">Lebanese Baccalaureate, General Sciences</h3><p>Amjad High School, Lebanon.</p><div class="medals"><span>Grade: 92 / 100</span><span>60+ volunteer hours</span></div><p style="margin-top:14px">Member of the Science and Health Club, with more than 60 hours of volunteering.</p></div>
     </div>
   </div>
 </section>
