@@ -730,13 +730,13 @@ requestAnimationFrame(coverLoop);
    PROJECTS
    ===================================================================== */
 const P=[
- {f:'sim',t:'Hot staging, simulated',s:'What happens in the first milliseconds when a rocket lights its second stage while still attached to the booster. A CFD solver I wrote in Python.',img:'media/hotstaging.jpg',vid:'media/hotstaging.mp4',chips:['Python','Axisymmetric Euler','HLLC','3D render'],
+ {f:'sim',t:'Hot staging, simulated',gh:'https://github.com/karim-zahran/hot-staging-cfd',s:'What happens in the first milliseconds when a rocket lights its second stage while still attached to the booster. A CFD solver I wrote in Python.',img:'media/hotstaging.jpg',vid:'media/hotstaging.mp4',chips:['Python','Axisymmetric Euler','HLLC','3D render'],
   ov:'Some rockets fire their upper-stage engine while it is still attached to the booster. The exhaust slams into the booster\'s roof, escapes through vents in the interstage and pushes the stages apart. I wrote an axisymmetric compressible-flow solver to watch that happen, then rendered it together with a 3D ascent to staging.',
   nums:[['57 km','Staging altitude, Mach 7.6'],['~4 bar','On the booster dome, 11,000× ambient'],['~640 kN','Push on the booster vs 520 kN thrust'],['0.62 s','To an 8 m gap']],
   hi:['Exhaust leaves the nozzle at about Mach 4.5 and hits the booster dome half a metre away at about 4 bar.','Trapped in the interstage, it bursts out through the vents and balloons past 25 m wide in 12 ms.','While attached, the booster is pushed harder than the engine\'s own thrust, because the trapped gas acts like a piston.','At an 8 m gap the flame still pushes on the booster with about 310 kN.'],
   val:'On a standard underexpanded jet, the solver places the Mach disk within 2–5 % of the Ashkenas & Sherman correlation.',fig:['media/hs-sequence.jpg','Slices through the rocket axis 0.3, 1.5, 4 and 12 ms after ignition, exhaust coloured by temperature.'],
   scope:'A generic vehicle with illustrative numbers, not any real rocket. Axisymmetric, single gas, inviscid. The 3D shots are visualisation; the cross-sections are the simulation.'},
- {f:'sim',t:'Rotating detonation engine simulator',s:'An engine that burns with a shock wave instead of a flame. A 2D hydrogen–air RDE solver with the ring cut open and laid flat.',img:'media/rde.jpg',vid:'media/rde.mp4',chips:['Python','Numba','Reactive Euler','Cantera'],
+ {f:'sim',t:'Rotating detonation engine simulator',gh:'https://github.com/karim-zahran/rotating-detonation-engine',s:'An engine that burns with a shock wave instead of a flame. A 2D hydrogen–air RDE solver with the ring cut open and laid flat.',img:'media/rde.jpg',vid:'media/rde.mp4',chips:['Python','Numba','Reactive Euler','Cantera'],
   ov:'A rotating detonation engine burns its fuel in a detonation wave that runs around a ring thousands of times a second. I wrote a 2D reactive-flow solver of the unrolled annulus: HLLC fluxes to capture the shocks, a one-step reaction calibrated to the Chapman–Jouguet speed from Cantera, and injectors that only open when the pressure above them drops below the plenum.',
   nums:[['1,790 m/s','Wave speed, ~91 % of CJ'],['~9,000','Laps of the 64 mm ring per second'],['1, 2, 4','Wave counts the ring sustained'],['0.2 %','Error vs exact shock tube']],
   hi:['One ignition, then a self-sustaining detonation that laps the ring about 9,000 times a second.','The structure from published RDE simulations appears: a fresh-fuel triangle ahead of the wave, an oblique shock behind it, injectors blocked right after it passes.','At higher plenum pressure the ring held 2 and 4 waves; with 6, they all died out.'],
@@ -793,7 +793,7 @@ const openP=i=>{const p=P[i];
  ${p.val?`<h4>How I checked it</h4><p style="color:#d0d4dc">${esc(p.val)}</p>`:''}
  ${p.fig?`<figure class="fig"><img src="${p.fig[0]}" alt="" loading="lazy"><figcaption>${esc(p.fig[1])}</figcaption></figure>`:''}
  ${p.scope?`<p class="scope"><b>Limits.</b> ${esc(p.scope)}</p>`:''}${p.cr?`<p class="credit">${esc(p.cr)}</p>`:''}
- ${(p.gh||p.vid)&&p.f==='sim'?`<div class="btns"><a class="btn" href="${esc(GITHUB)}" target="_blank" rel="noopener">See my code on GitHub ↗</a></div>`:''}</div>`;
+ ${(p.gh||p.vid)&&p.f==='sim'?`<div class="btns"><a class="btn pri" href="${esc(typeof p.gh==='string'?p.gh:GITHUB)}" target="_blank" rel="noopener">${typeof p.gh==='string'?'View the source code on GitHub ↗':'See my code on GitHub ↗'}</a></div>`:''}</div>`;
  $('dlx').addEventListener('click',()=>dlg.close());
  const c=$('dlcv');if(c){const o=makeCover(c,p.cv);if(o){o.vis=true}}
  body.querySelectorAll('canvas.hud').forEach(addHud);{const v=body.querySelector('video.clip');if(v)v.play().catch(()=>{})}
