@@ -103,7 +103,9 @@ section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
 .note p{margin:0;color:#e3e9f7;font-size:15px;line-height:1.55}
 .note .ni{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 13px Inter,sans-serif;color:#0b1020;background:#8fb0ff;box-shadow:0 0 12px rgba(143,176,255,.8);margin-top:1px}
 .note .arw{position:absolute;right:-30px;bottom:-34px;color:#8fb0ff;filter:drop-shadow(0 0 6px rgba(143,176,255,.8))}
-.note.right{margin-left:auto}.note.right .arw{right:auto;left:30px;bottom:-40px;transform:scaleX(-1)}
+.note.right{margin-left:auto}
+@media(min-width:900px){.head.wn{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}.head.wn h2{flex:none}.head.wn .note{margin:0;flex:0 1 460px;padding:12px 16px}.head.wn .note p{font-size:14px;line-height:1.5}.head.wn .note .arw,.head.wn .note.right .arw{left:auto;right:40px;bottom:-38px;transform:none}}
+@media(max-width:899px){.head.wn .note{margin-top:12px;padding:10px 14px}.head.wn .note p{font-size:14px}.head.wn{margin-bottom:22px}}.note.right .arw{right:auto;left:30px;bottom:-40px;transform:scaleX(-1)}
 @media(max-width:760px){.note .arw{display:none}}
 @media(prefers-reduced-motion:reduce){.note::before{animation:none}}
 .tglow{background:linear-gradient(90deg,#8fb0ff,#e6eeff,#4f7dff,#8fb0ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 14px rgba(79,125,255,.6));padding-right:.08em}
@@ -401,7 +403,7 @@ html,body{overflow-x:clip}
 <section id="projects">
   <div class="wrap">
     <p class="eb"><i>03</i>Projects</p>
-    <div class="head"><h2 class="gh">Selected work</h2><div class="note"><span class="ni">i</span><p>Every cover is live. Hover a video project to play it, and open any card for the full story: what I built, what came out, how I checked it and where the model stops.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="head wn"><h2 class="gh">Selected work</h2><div class="note"><span class="ni">i</span><p>Every cover is live. Hover a video project to play it, and open any card for the full story: what I built, what came out, how I checked it and where the model stops.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     <div class="tabs" role="tablist" aria-label="Filter projects">
       <button role="tab" data-f="all" aria-selected="true">All</button>
       <button role="tab" data-f="sim" aria-selected="false">Simulation and CFD</button>
@@ -415,7 +417,7 @@ html,body{overflow-x:clip}
 <section id="lab">
   <div class="wrap">
     <p class="eb"><i>04</i>Flight lab</p>
-    <div class="head"><h2 class="gh long">Interactive Supersonic Nozzle Simulator</h2><div class="note right"><span class="ni">i</span><p>This is the converging–diverging nozzle from my C++17 solver project, running live. Lower the back pressure and watch the flow choke, a normal shock walk down the diverging section and out of the exit, and the jet turn into shock diamonds.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="head wn"><h2 class="gh long">Interactive Supersonic Nozzle Simulator</h2><div class="note right"><span class="ni">i</span><p>The converging–diverging nozzle from my C++17 solver project, running live. Lower the back pressure: the flow chokes, a normal shock walks out of the exit and the jet forms shock diamonds.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     <div class="lab rv">
       <div>
         <label for="pb">Back pressure p<sub>b</sub>/p<sub>0</sub> <span id="pbv"></span></label>
