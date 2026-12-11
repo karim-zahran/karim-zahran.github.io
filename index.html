@@ -129,8 +129,8 @@ h2.gh.gold{background-image:linear-gradient(90deg,#ffe39a,#fff6d8,#e0b25a,#ffe39
 
 .path{position:relative;padding-left:44px}
 .path .rail{position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
-.path .fill{position:absolute;left:0;top:0;width:2px;height:0;transition:height .12s ease-out;background:linear-gradient(var(--blue),var(--fire))}
-.path .ship{position:absolute;z-index:3;left:5px;top:0;width:18px;height:18px;transition:top .12s ease-out,transform .18s cubic-bezier(.3,1.8,.5,1);border-radius:50%;background:var(--fire);box-shadow:0 0 0 5px rgba(255,106,43,.2),0 0 20px rgba(255,106,43,.6)}
+.path .fill{position:absolute;left:0;top:0;width:2px;height:0;background:linear-gradient(var(--blue),var(--fire))}
+.path .ship{position:absolute;z-index:3;left:5px;top:0;width:18px;height:18px;will-change:transform;border-radius:50%;background:var(--fire);box-shadow:0 0 0 5px rgba(255,106,43,.2),0 0 20px rgba(255,106,43,.6)}
 .grp{font:600 14px Inter,sans-serif;color:var(--blue2);margin:26px 0 12px}
 .grp:first-child{margin-top:0}
 .job{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--s1);margin-bottom:12px;transition:border-color .2s}
@@ -140,7 +140,7 @@ h2.gh.gold{background-image:linear-gradient(90deg,#ffe39a,#fff6d8,#e0b25a,#ffe39
 .job::after{content:"";position:absolute;left:-40px;top:26px;width:14px;height:14px;border-radius:50%;border:2px solid var(--blue2);opacity:0;pointer-events:none}
 .job.pop::after{animation:ripple .7s ease-out}
 @keyframes ripple{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}
-.path .ship.bump{transform:scale(1.3)}
+
 .job .when{color:var(--mute);font-size:14px}
 .lgt{margin:-22px 0 -22px -24px;border-radius:11px 0 0 11px;background:#fff;display:flex;align-items:center;justify-content:center;padding:18px 26px;box-sizing:border-box;min-height:100%;position:relative;overflow:hidden;border-right:1px solid var(--line)}
 .lgt::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.18),transparent 45%,rgba(0,0,0,.12));pointer-events:none}
@@ -526,12 +526,19 @@ dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{bg.setAttrib
 const navs=[...document.querySelectorAll('nav.top a')];
 const onScroll=()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
  let cur='';document.querySelectorAll('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
- const p=$('path'),r=p.getBoundingClientRect(),f=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)),jobs=[...p.querySelectorAll('.job')],cs=jobs.map(j=>j.getBoundingClientRect().top-r.top+36);
- let y=8+f*(r.height-16);for(const c of cs)if(Math.abs(y-c)<26){y=c;break}
- $('fill').style.height=Math.max(0,y-8)+'px';$('ship').style.top=(y-9)+'px';
- let bump=false;jobs.forEach((j,k)=>{const hit=y>=cs[k]-.5;if(hit!==j.classList.contains('hit')){j.classList.toggle('hit',hit);if(hit&&!still){j.classList.remove('pop');void j.offsetWidth;j.classList.add('pop');bump=true}}});
- if(bump){const sh=$('ship');sh.classList.add('bump');clearTimeout(sh._t);sh._t=setTimeout(()=>sh.classList.remove('bump'),180)}};
-addEventListener('scroll',onScroll,{passive:true});addEventListener('load',onScroll);new ResizeObserver(onScroll).observe($('path'));
+};
+addEventListener('scroll',onScroll,{passive:true});
+/* flight-path dot: re-measured every frame while visible, snaps onto each ring */
+{const p=$('path'),sh=$('ship'),fl=$('fill');let on=false,cur=null,raf=0,sc=1;
+ const tick=()=>{raf=0;const r=p.getBoundingClientRect(),jobs=p.querySelectorAll('.job'),cs=[];for(const j of jobs)cs.push(j.getBoundingClientRect().top-r.top+36);
+  const f=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));let y=8+f*(r.height-16);for(const c of cs)if(Math.abs(y-c)<26){y=c;break}
+  if(cur===null||still)cur=y;else{cur+=(y-cur)*.45;if(Math.abs(y-cur)<.4)cur=y}
+  fl.style.height=Math.max(0,cur-8)+'px';sc+=((sh._b?1.35:1)-sc)*.35;if(Math.abs(sc-1)<.005)sc=1;sh.style.transform=`translateY(${cur-9}px) scale(${sc.toFixed(3)})`;
+  let bump=false;jobs.forEach((j,k)=>{const hit=cur>=cs[k]-.5;if(hit!==j.classList.contains('hit')){j.classList.toggle('hit',hit);if(hit&&!still){j.classList.remove('pop');void j.offsetWidth;j.classList.add('pop');bump=true}}});
+  if(bump){sh._b=1;clearTimeout(sh._t);sh._t=setTimeout(()=>sh._b=0,160)}
+  if(on)raf=requestAnimationFrame(tick)};
+ new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(tick)}).observe(p);
+ addEventListener('load',()=>{if(!raf)raf=requestAnimationFrame(tick)})}
 
 /* ---------- reveal + counters ---------- */
 const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');ioR.unobserve(e.target);
