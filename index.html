@@ -729,7 +729,7 @@ const ioC=new IntersectionObserver(es=>es.forEach(e=>{const o=covers.find(c=>c.c
 const makeCover=(cv,kind)=>{if(!KC)return null;const s=KC.make(kind);if(!s)return null;const o={cv,kind,...s,vis:false,ctx:cv.getContext('2d'),t0:Math.random()*10,ht:0};covers.push(o);ioC.observe(cv);return o};
 /* ---------- explainer HUD drawn over each live 3D cover ---------- */
 const HUD={
- lre:{n:'NASA photo · RS-25 test, not our engine',b:[
+ lre:{n:'NASA photo · RS-25 test',b:[
   ['Every liquid engine is proven on a test stand first',[['stand','Engine test stand']]],
   ['Ours: a pressure-fed LOX/ethanol engine with a pintle injector',[['stand','Injector + chamber']],['3 kN','thrust class']],
   ['Hot exhaust meets the deflector and turns into a steam cloud',[['plume','Exhaust + steam']]],
@@ -764,12 +764,12 @@ const HUD={
   ['An atmosphere that holds heat and water',[['atm','Atmosphere']]],
   ['A moon that steadies the planet\'s tilt',[['moon','Moon']]],
   ['NASA Space Apps Challenge',[['ring','3D model']],['Top 10','Youth Talent Award']]]},
- tilt:{n:'NASA GL-10 photo · not the Salford design',b:[
+ tilt:{n:'NASA photo · GL-10',b:[
   ['Take off and hover like a helicopter',[['rotor','Rotors']]],
   ['Then tilt the wing and fly like a plane',[['wing','Tilting wing']]],
   ['The transition is where the loads get tricky',[['fus','Fuselage']],['CFD','+ wind tunnel']],
   ['Ongoing research at the University of Salford',[['wing','Loads vs tilt angle']]]]},
- spear:{n:'USMC photo · not the Spearhead design',b:[
+ spear:{n:'USMC photo · RQ-21',b:[
   ['Aerodynamics engineer on Arrow\'s Spearhead project',[['wing','Wing']]],
   ['Lift, drag and stability across the airframe',[['fin','Tail fins'],['nose','Nose']]],
   ['Propulsion and airframe working together',[['prop','Propeller']]]]},
