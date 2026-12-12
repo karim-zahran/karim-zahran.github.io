@@ -209,6 +209,7 @@ h2.gh.gold{background-image:linear-gradient(90deg,#ffe39a,#fff6d8,#e0b25a,#ffe39
 .ocg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
 .ocr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--s1);padding:18px 20px;color:var(--ink);text-decoration:none;transition:border-color .25s,box-shadow .25s}.ocr:hover{border-color:var(--blue2);box-shadow:0 0 24px -8px rgba(79,125,255,.9)}
 .ocr .ock{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2)}.ocr b{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:16px;margin:6px 0}.ocr span:not(.ock){display:block;color:var(--soft);font-size:15px}.ocr em{display:block;font-style:normal;color:#cfd8ff;margin-top:10px;font-size:14px}
+@media(max-width:600px){.orbit{aspect-ratio:auto!important;width:100%!important;max-width:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;padding:6px 0}.orbit .core{display:none!important}.orbit .ring{display:contents;animation:none!important}.orbit .ring .sat{position:static!important;transform:none!important}.orbit .ring .sat span{transform:none!important;animation:none!important;font-size:14px!important;padding:6px 12px!important}}
 .vt{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
 .vt table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
 .vt th{text-align:left;font-weight:600;color:#c9ced8;background:var(--s2);padding:10px 12px}
@@ -513,7 +514,7 @@ html,body{overflow-x:clip}
     <div class="head"><h2 class="gh">Technical skills</h2></div>
     <div class="skgrid rv">
       <div class="orbit" id="orbit"><div class="core">KEZ</div></div>
-      <div class="skx"><div class="note sknote"><span class="ni">i</span><p>Tap any skill in the orbit to see the work where I used it.</p></div><div class="skp" id="skp" hidden></div></div>
+      <div class="skx"><div class="note sknote"><span class="ni">i</span><p>Tap any skill to see the work where I used it.</p></div><div class="skp" id="skp" hidden></div></div>
       <div class="sk">
         <div><h3>Thermofluids</h3><p>Thermodynamics, fluid mechanics, heat transfer, compressible flow and gas dynamics.</p></div>
         <div><h3>Aerospace</h3><p>Rocket propulsion (liquid and hybrid engines), nozzle flows, aerodynamics, UAV flight dynamics, orbital mechanics.</p></div>
@@ -543,7 +544,7 @@ html,body{overflow-x:clip}
 
 <script>
 {
-const EMAIL="karim.zahrann@gmail.com";
+const EMAIL=['karim.zahrann','gmail.com'].join(String.fromCharCode(64)); /* assembled at runtime so simple scrapers don't find it in the HTML */
 const LINKEDIN="https://www.linkedin.com/in/karim-el-zahran-377248334";
 const GITHUB="https://github.com/karim-zahran";
 
