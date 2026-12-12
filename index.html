@@ -438,7 +438,7 @@ html,body{overflow-x:clip}
 <section id="projects">
   <div class="wrap">
     <p class="eb"><i>03</i>Projects</p>
-    <div class="head wn"><h2 class="gh">Selected work</h2><div class="note"><span class="ni">i</span><p>Every cover is live. Hover a video project to play it, and open any card for the full story: what I built, what came out, how I checked it and where the model stops.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="head wn"><h2 class="gh">Selected work</h2><div class="note"><span class="ni">i</span><p>Every cover is live. Hover a video project to play it, and open any card for the full story: what I built, what came out and how I checked it.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     <div class="tabs" role="tablist" aria-label="Filter projects">
       <button role="tab" data-f="all" aria-selected="true">All</button>
       <button role="tab" data-f="sim" aria-selected="false">Simulation and CFD</button>
@@ -449,8 +449,8 @@ html,body{overflow-x:clip}
     <div class="oc rv">
       <h3 class="rih">Open code and technical write-ups</h3>
       <div class="ocg">
-        <a class="ocr" href="https://github.com/karim-zahran/rotating-detonation-engine" target="_blank" rel="noopener"><span class="ock">GitHub · Python</span><b>rotating-detonation-engine</b><span>2D H₂–air RDE solver, validation scripts (Sod shock tube, CJ speed) and a full write-up of the method and its limits.</span><em>Open repository ↗</em></a>
-        <a class="ocr" href="https://github.com/karim-zahran/hot-staging-cfd" target="_blank" rel="noopener"><span class="ock">GitHub · Python</span><b>hot-staging-cfd</b><span>Axisymmetric compressible-flow solver for hot staging, the sonic-jet validation case, and the documented assumptions.</span><em>Open repository ↗</em></a>
+        <a class="ocr" href="https://github.com/karim-zahran/rotating-detonation-engine" target="_blank" rel="noopener"><span class="ock">GitHub · Python</span><b>rotating-detonation-engine</b><span>2D H₂–air RDE solver, validation scripts (Sod shock tube, CJ speed) and a full write-up of the method.</span><em>Open repository ↗</em></a>
+        <a class="ocr" href="https://github.com/karim-zahran/hot-staging-cfd" target="_blank" rel="noopener"><span class="ock">GitHub · Python</span><b>hot-staging-cfd</b><span>Axisymmetric compressible-flow solver for hot staging, the sonic-jet validation case and a write-up of the model.</span><em>Open repository ↗</em></a>
       </div>
     </div>
   </div>
@@ -916,9 +916,9 @@ const openP=(i,toVal)=>{const p=P[i];
  <h4>Overview</h4><p style="color:#d0d4dc">${esc(p.ov)}</p>
  ${p.nums?`<div class="nums">${p.nums.map(n=>`<div><strong>${esc(n[0])}</strong>${esc(n[1])}</div>`).join('')}</div>`:''}
  <h4>Highlights</h4><ul>${p.hi.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
- ${p.vt?`<div id="val" class="valsec"><h4>Validation</h4>${p.vm?`<p class="vlab">Method</p><p style="color:#d0d4dc">${esc(p.vm)}</p>`:''}<p class="vlab">Results against the reference</p><div class="vt"><table><thead><tr><th>Check</th><th>Mine</th><th>Reference</th><th>Difference</th></tr></thead><tbody>${p.vt.map(r=>`<tr><td data-l="Check">${esc(r[0])}</td><td data-l="Mine">${esc(r[1])}</td><td data-l="Reference">${esc(r[2])}</td><td data-l="Difference" class="d">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>${(p.ev||[]).map(e=>`<figure class="fig"><img src="${e[0]}" alt="" loading="lazy"><figcaption>${esc(e[1])}</figcaption></figure>`).join('')}${p.va?`<p class="vlab">Assumptions and limits</p><ul>${p.va.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>`:p.val?`<h4>How I checked it</h4><p style="color:#d0d4dc">${esc(p.val)}</p>`:''}
+ ${p.vt?`<div id="val" class="valsec"><h4>Validation</h4>${p.vm?`<p class="vlab">Method</p><p style="color:#d0d4dc">${esc(p.vm)}</p>`:''}<p class="vlab">Results against the reference</p><div class="vt"><table><thead><tr><th>Check</th><th>Mine</th><th>Reference</th><th>Difference</th></tr></thead><tbody>${p.vt.map(r=>`<tr><td data-l="Check">${esc(r[0])}</td><td data-l="Mine">${esc(r[1])}</td><td data-l="Reference">${esc(r[2])}</td><td data-l="Difference" class="d">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>${(p.ev||[]).map(e=>`<figure class="fig"><img src="${e[0]}" alt="" loading="lazy"><figcaption>${esc(e[1])}</figcaption></figure>`).join('')}</div>`:p.val?`<h4>How I checked it</h4><p style="color:#d0d4dc">${esc(p.val)}</p>`:''}
  ${p.fig?`<figure class="fig"><img src="${p.fig[0]}" alt="" loading="lazy"><figcaption>${esc(p.fig[1])}</figcaption></figure>`:''}
- ${p.scope?`<p class="scope"><b>Limits.</b> ${esc(p.scope)}</p>`:''}${p.cr?`<p class="credit">${esc(p.cr)}</p>`:''}
+ ${(()=>{const n=(p.scope||'').split(/(?<=[a-z]\.)\s+/).filter(x=>/cover|3D shots/i.test(x)).join(' ');return n||p.cr?`<p class="credit">${esc([n,p.cr||''].filter(Boolean).join(' '))}</p>`:''})()}
  ${(p.gh||p.vid)&&p.f==='sim'?`<div class="btns"><a class="btn pri" href="${esc(typeof p.gh==='string'?p.gh:GITHUB)}" target="_blank" rel="noopener">${typeof p.gh==='string'?'View the source code on GitHub ↗':'See my code on GitHub ↗'}</a></div>`:''}</div>`;
  $('dlx').addEventListener('click',()=>dlg.close());
  const c=$('dlcv');if(c){const o=makeCover(c,p.cv);if(o){o.vis=true}}
