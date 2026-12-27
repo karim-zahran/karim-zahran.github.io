@@ -128,6 +128,15 @@ section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
 h2.gh.gold{background-image:linear-gradient(90deg,#ffe39a,#fff6d8,#e0b25a,#ffe39a);filter:drop-shadow(0 0 12px rgba(255,200,90,.5))}
 @media(prefers-reduced-motion:reduce){.counts strong,h2.gh{animation:none}}
 
+.vm{position:relative;overflow:hidden;background:#000;min-height:min(86svh,760px);display:flex;align-items:center}
+.vm .wrap{position:relative;width:100%}
+.vmv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 60%;transform:translateX(9%)}
+@media(max-width:1200px){.vmv{transform:translateX(20%)}.vmp{max-width:38ch}}
+.vmi{max-width:560px}
+.vml{display:inline-flex;align-items:center;gap:16px;color:#fff;text-decoration:none;font:600 clamp(40px,5vw,60px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-left:-6px}
+.vmr{font:600 clamp(22px,2.4vw,28px)/1.3 "Inter Tight",sans-serif;color:#fff;margin-top:22px;text-wrap:balance}
+.vmp{color:var(--soft);font-size:17px;margin-top:14px;max-width:46ch}
+@media(max-width:760px){.vm{display:block;min-height:0;padding-bottom:0}.vmv{position:relative;inset:auto;transform:none;display:block;height:auto;aspect-ratio:760/682;margin-top:8px}.vm{display:flex;flex-direction:column-reverse;align-items:stretch}.vml img{width:52px;height:52px}}
 .path{position:relative;padding-left:44px}
 .path .rail{position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
 .path .fill{position:absolute;left:0;top:0;width:2px;height:0;background:linear-gradient(var(--blue),var(--fire))}
@@ -372,11 +381,11 @@ html,body{overflow-x:clip}
 <header>
   <div class="wrap">
     <a class="mono" href="#top">KEZ<b>.</b></a>
-    <nav class="top" aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#awards">Awards</a><a href="#leadership">Leadership</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <nav class="top" aria-label="Main"><a href="#about">About</a><a href="#vortexmind">VortexMind</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#awards">Awards</a><a href="#leadership">Leadership</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
   <nav class="drawer" id="drawer" aria-label="Mobile">
-    <a href="#about"><i>01</i>About</a><a href="#experience"><i>02</i>Experience</a><a href="#projects"><i>03</i>Projects</a><a href="#lab"><i>04</i>Flight lab</a><a href="#awards"><i>05</i>Awards</a><a href="#leadership"><i>06</i>Business and leadership</a><a href="#education"><i>07</i>Education</a><a href="#skills"><i>08</i>Skills</a><a href="#contact"><i>09</i>Contact</a>
+    <a href="#about"><i>01</i>About</a><a href="#vortexmind"><i>02</i>VortexMind</a><a href="#experience"><i>03</i>Experience</a><a href="#projects"><i>04</i>Projects</a><a href="#lab"><i>05</i>Flight lab</a><a href="#awards"><i>06</i>Awards</a><a href="#leadership"><i>07</i>Business and leadership</a><a href="#education"><i>08</i>Education</a><a href="#skills"><i>09</i>Skills</a><a href="#contact"><i>10</i>Contact</a>
   </nav>
 </header>
 
@@ -398,7 +407,7 @@ html,body{overflow-x:clip}
 </div>
 <div class="wrap">
   <div class="strip">
-    <div class="glowstat gb"><strong>AI for airflow</strong>VortexMind · 3D wing flow in 0.04 s</div>
+    <div class="glowstat gb"><strong>Founder of VortexMind</strong>AI that predicts 3D airflow in 0.04 s</div>
     <div class="glowstat gf"><strong>Propulsion &amp; Aero Engineer</strong>LAAS rocket engine · Arrow Spearhead UAV</div>
     <div class="glowstat gc"><strong>Solver Developer</strong>5 in-house CFD and flight codes · C++17, Python</div>
     <div class="glowstat"><strong>Dean's Honor List</strong>AUB · Honor Society merit recipient</div>
@@ -412,7 +421,7 @@ html,body{overflow-x:clip}
       <div>
         <h2 class="gh">Who I am</h2>
         <p class="lead" style="margin-top:20px">I'm a mechanical engineering undergraduate at the American University of Beirut working toward flight sciences, CFD and aerospace propulsion.</p>
-        <p style="color:var(--soft)">In my own time I build tools for things that are hard to test: an AI model that predicts the air around a wing, and simulators of a rotating detonation engine, a rocket hot-staging event, a supersonic nozzle and a hover rotor. I'm also an aerodynamics engineer on Arrow's Spearhead UAV project, a propulsion engineer on the LAAS liquid rocket engine team, and I research tilt-wing UAVs and urban-rail vehicle dynamics.</p>
+        <p style="color:var(--soft)">I'm the founder of VortexMind, where AI predicts the air around a wing. In my own time I also build simulators for things that are hard to test: a rotating detonation engine, a rocket hot-staging event, a supersonic nozzle and a hover rotor. I'm also an aerodynamics engineer on Arrow's Spearhead UAV project, a propulsion engineer on the LAAS liquid rocket engine team, and I research tilt-wing UAVs and urban-rail vehicle dynamics.</p>
         <div class="tags"><span>Aerodynamics</span><span>CFD</span><span>Compressible flow</span><span>Rocket propulsion</span><span>UAVs</span><span>Heat transfer</span><span>Physics-informed ML</span><span>Finite-volume methods</span></div>
       </div>
       <div class="counts">
@@ -429,9 +438,22 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
+<section id="vortexmind" class="vm">
+  <video class="vmv" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap">
+    <p class="eb"><i>02</i>Founder</p>
+    <div class="vmi rv">
+      <a class="vml" href="https://vortexmindai.github.io" target="_blank" rel="noopener"><img src="media/logos/vortexmind.svg" width="64" height="64" alt="">VortexMind</a>
+      <p class="vmr">I founded VortexMind to bring AI into fluid mechanics.</p>
+      <p class="vmp">Simulating the air around a wing can take hours. VortexMind learns from a few simulations, then predicts the full 3D airflow in a fraction of a second.</p>
+      <div class="btns"><a class="btn pri" href="https://vortexmindai.github.io" target="_blank" rel="noopener">Visit VortexMind ↗</a><a class="btn" href="https://github.com/karim-zahran/vortexmind" target="_blank" rel="noopener">See the code ↗</a></div>
+    </div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="wrap">
-    <p class="eb"><i>02</i>Experience</p>
+    <p class="eb"><i>03</i>Experience</p>
     <div class="head"><h2 class="gh">Flight path</h2></div>
     <div class="path" id="path"><div class="rail"><div class="fill" id="fill"></div></div><div class="ship" id="ship"></div><div id="xp"></div></div>
   </div>
@@ -439,7 +461,7 @@ html,body{overflow-x:clip}
 
 <section id="projects">
   <div class="wrap">
-    <p class="eb"><i>03</i>Projects</p>
+    <p class="eb"><i>04</i>Projects</p>
     <div class="head wn"><h2 class="gh">Selected work</h2><div class="note"><span class="ni">i</span><p>Every cover is live. Hover a video project to play it, and open any card for the full story: what I built, what came out and how I checked it.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     <div class="tabs" role="tablist" aria-label="Filter projects">
       <button role="tab" data-f="all" aria-selected="true">All</button>
@@ -451,7 +473,6 @@ html,body{overflow-x:clip}
     <div class="oc rv">
       <h3 class="rih">Open code and technical write-ups</h3>
       <div class="ocg">
-        <a class="ocr" href="https://github.com/karim-zahran/vortexmind" target="_blank" rel="noopener"><span class="ock">GitHub · Python</span><b>vortexmind</b><span>Airflow around a swept wing predicted from 9 simulations: the model code, the trained networks, the video and every test result.</span><em>Open repository ↗</em></a>
         <a class="ocr" href="https://github.com/karim-zahran/rotating-detonation-engine" target="_blank" rel="noopener"><span class="ock">GitHub · Python</span><b>rotating-detonation-engine</b><span>2D H₂–air RDE solver, validation scripts (Sod shock tube, CJ speed) and a full write-up of the method.</span><em>Open repository ↗</em></a>
         <a class="ocr" href="https://github.com/karim-zahran/hot-staging-cfd" target="_blank" rel="noopener"><span class="ock">GitHub · Python</span><b>hot-staging-cfd</b><span>Axisymmetric compressible-flow solver for hot staging, the sonic-jet validation case and a write-up of the model.</span><em>Open repository ↗</em></a>
       </div>
@@ -461,7 +482,7 @@ html,body{overflow-x:clip}
 
 <section id="lab">
   <div class="wrap">
-    <p class="eb"><i>04</i>Flight lab</p>
+    <p class="eb"><i>05</i>Flight lab</p>
     <div class="head wn"><h2 class="gh long">Interactive Supersonic Nozzle Simulator</h2><div class="note right"><span class="ni">i</span><p>The converging–diverging nozzle from my C++17 solver project, running live. Lower the back pressure: the flow chokes, a normal shock walks out of the exit and the jet forms shock diamonds.</p><svg class="arw" width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M6 4c18 0 30 8 32 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M31 26l7 8 5-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     <div class="lab rv">
       <div>
@@ -485,7 +506,7 @@ html,body{overflow-x:clip}
 
 <section id="awards">
   <div class="wrap">
-    <p class="eb"><i>05</i>Awards</p>
+    <p class="eb"><i>06</i>Awards</p>
     <div class="head"><h2 class="gh gold">Awards and honours</h2></div>
     <div class="aw" id="aw"></div>
   </div>
@@ -493,7 +514,7 @@ html,body{overflow-x:clip}
 
 <section id="leadership">
   <div class="wrap">
-    <p class="eb"><i>06</i>Business and leadership</p>
+    <p class="eb"><i>07</i>Business and leadership</p>
     <div class="head"><h2 class="gh long">Beyond Engineering: Entrepreneurship and Leadership</h2></div>
     <div class="bl" id="bl"></div>
   </div>
@@ -501,7 +522,7 @@ html,body{overflow-x:clip}
 
 <section id="education">
   <div class="wrap">
-    <p class="eb"><i>07</i>Education</p>
+    <p class="eb"><i>08</i>Education</p>
     <div class="head"><h2 class="gh">Academic background</h2></div>
     <div class="edu rv">
       <div><div class="ecov"><img src="media/photos/aub-campus.jpg" alt="The American University of Beirut campus and logo" loading="lazy" decoding="async" style="object-position:50% 50%"></div><p class="when">2025 – expected June 2029</p><h3 style="margin-top:6px">B.E. Mechanical Engineering</h3><p>American University of Beirut, Maroun Semaan Faculty of Engineering and Architecture.</p><div class="medals"><span>Dean's Honor List</span><span>AUB Honor Society</span><span>Merit Recipient</span></div><p style="margin-top:14px">Coursework: Thermodynamics, Dynamics, Engineering Materials, Differential Equations, Linear Algebra.</p></div>
@@ -512,7 +533,7 @@ html,body{overflow-x:clip}
 
 <section id="skills">
   <div class="wrap">
-    <p class="eb"><i>08</i>Skills</p>
+    <p class="eb"><i>09</i>Skills</p>
     <div class="head"><h2 class="gh">Technical skills</h2></div>
     <div class="skgrid rv">
       <div class="orbit" id="orbit"><div class="core">KEZ</div></div>
@@ -530,7 +551,7 @@ html,body{overflow-x:clip}
 
 <section id="contact">
   <div class="wrap">
-    <p class="eb"><i>09</i>Contact</p>
+    <p class="eb"><i>10</i>Contact</p>
     <div class="contact rv">
       <div><h2 class="big">Get in <span class="ser tglow">touch</span></h2><p style="color:var(--mute);margin-top:18px;max-width:48ch">I'm looking for a Summer 2027 research or R&amp;D internship in flight sciences, CFD or aerospace engineering. If you work on these problems, I'd like to hear from you.</p><p style="margin-top:22px"><a class="btn cvb" href="media/Karim_El_Zahran_CV.pdf?v=3" download="Karim_El_Zahran_CV.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a></p></div>
       <div class="links" id="links"></div>
@@ -574,6 +595,9 @@ addEventListener('scroll',onScroll,{passive:true});
   if(on)raf=requestAnimationFrame(tick)};
  new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(tick)}).observe(p);
  addEventListener('load',()=>{if(!raf)raf=requestAnimationFrame(tick)})}
+
+/* ---------- VortexMind loop: loads and plays only near the screen ---------- */
+{const v=document.querySelector('.vmv'),m=matchMedia('(max-width:760px)').matches?'-m':'';v.poster='media/vm-vortex'+m+'.jpg';new IntersectionObserver(e=>{if(e[0].isIntersecting){if(still)return;if(!v.src)v.src='media/vm-vortex'+m+'.mp4';v.play().catch(()=>{})}else v.pause()},{rootMargin:'200px'}).observe(v)}
 
 /* ---------- reveal + counters ---------- */
 const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');ioR.unobserve(e.target);
@@ -645,19 +669,19 @@ const SKU={'Thermodynamics':['Rotating detonation engine simulator','Stirling en
  'Fluid mechanics':['LAAS liquid rocket engine','Shock in a converging–diverging nozzle','Hot staging, simulated'],
  'Heat transfer':['LAAS liquid rocket engine','Metro vehicle dynamics and thermal loads','x:Undergraduate Researcher, Physics-Guided Thermography'],
  'Rocket propulsion':['Hot staging, simulated','Rotating detonation engine simulator','LAAS liquid rocket engine','Hybrid rocket engine','Shock in a converging–diverging nozzle','Two-stage rocket trajectory analysis'],
- 'Aerodynamics':['VortexMind: airflow predicted by AI','Tilt-wing UAV transition aerodynamics','Spearhead UAV','PropellerLab: C++17 rotor hover model'],
+ 'Aerodynamics':['vm','Tilt-wing UAV transition aerodynamics','Spearhead UAV','PropellerLab: C++17 rotor hover model'],
  'Compressible flow':['Shock in a converging–diverging nozzle','Hot staging, simulated','Rotating detonation engine simulator','lab'],
- 'CFD':['VortexMind: airflow predicted by AI','Hot staging, simulated','Rotating detonation engine simulator','Shock in a converging–diverging nozzle','Tilt-wing UAV transition aerodynamics','LAAS liquid rocket engine'],
+ 'CFD':['vm','Hot staging, simulated','Rotating detonation engine simulator','Shock in a converging–diverging nozzle','Tilt-wing UAV transition aerodynamics','LAAS liquid rocket engine'],
  'Gas dynamics':['Shock in a converging–diverging nozzle','Hot staging, simulated','Rotating detonation engine simulator','lab'],
  'SolidWorks':['LAAS liquid rocket engine'],
  'Flight dynamics':['Tilt-wing UAV transition aerodynamics','Two-stage rocket trajectory analysis'],
- 'Machine learning':['VortexMind: airflow predicted by AI','x:Undergraduate Researcher, Physics-Guided Thermography'],
+ 'Machine learning':['vm','x:Undergraduate Researcher, Physics-Guided Thermography'],
  'MATLAB':['Tilt-wing UAV transition aerodynamics','Metro vehicle dynamics and thermal loads'],
  'Orbital mechanics':['Two-stage rocket trajectory analysis']};
 document.querySelectorAll('#orbit .sat span').forEach(sp=>{const k=sp.textContent;if(SKU[k]){sp.classList.add('ck');sp.setAttribute('role','button');sp.tabIndex=0}});
 const skp=$('skp');let skOn=null;
 const showSkill=k=>{document.querySelectorAll('#orbit .sat span').forEach(x=>x.classList.toggle('sel',x.textContent===k));skOn=k;
- const rows=SKU[k].map(t=>{if(t==='lab')return `<button type="button" class="skr" data-go="lab"><b>Interactive Supersonic Nozzle Simulator</b><span>Flight lab, on this page</span></button>`;
+ const rows=SKU[k].map(t=>{if(t==='vm')return `<button type="button" class="skr" data-go="vortexmind"><b>VortexMind</b><span>Founder. AI that predicts 3D airflow.</span></button>`;if(t==='lab')return `<button type="button" class="skr" data-go="lab"><b>Interactive Supersonic Nozzle Simulator</b><span>Flight lab, on this page</span></button>`;
   if(t.startsWith('x:')){const j=XP.find(x=>x.t===t.slice(2));return j?`<button type="button" class="skr" data-x="${esc(j.t)}"><b>${esc(j.t)}</b><span>${esc(j.o)} · Experience</span></button>`:''}
   const i=P.findIndex(p=>p.t===t);return i<0?'':`<button type="button" class="skr" data-p="${i}"><b>${esc(P[i].t)}</b><span>${esc(P[i].s)}</span></button>`}).join('');
  skp.innerHTML=`<div class="skh"><h3>${esc(k)}</h3><button type="button" class="skc" aria-label="Close">✕</button></div><div class="skl">${rows}</div>`;skp.hidden=false;
@@ -859,12 +883,6 @@ requestAnimationFrame(coverLoop);
    PROJECTS
    ===================================================================== */
 const P=[
- {f:'sim',t:'VortexMind: airflow predicted by AI',gh:'https://github.com/karim-zahran/vortexmind',s:'An AI model that learned from 9 airflow simulations of a swept wing and predicts the full 3D flow at a new angle in 0.04 seconds.',img:'media/vortexmind.jpg',vid:'media/vortexmind.mp4',chips:['Machine learning','POD','CFD','SU2','Python'],
-  ov:'One simulation of the air around a wing took 1.3 to 4.6 hours on a laptop. VortexMind learns from a few of them and predicts the rest. Proper orthogonal decomposition (POD) finds 7 patterns that describe how the flow changes with angle, and a small neural network learns how much of each pattern belongs to any angle between 0° and 16°. Adding them up gives pressure and velocity at 318,960 points around the wing.',
-  nums:[['4.0 %','Average error on 4 unseen angles'],['0.04 s','Per prediction of the full 3D flow'],['13 of 13','SU2 simulations converged'],['318,960','Points predicted around the wing']],
-  hi:['Trained on 9 simulations (0° to 16°, every 2°) and tested once on 4 angles kept hidden: 3°, 7°, 11° and 15°.','Pattern 1 alone holds 96 % of the change between flows.','Better than blending the two nearest simulations at all 4 test angles.','Adding a physics penalty barely changed the error, so the improvement comes from the POD and the network.'],
-  vb:'4.0 % average error on 4 unseen angles',vm:'The data are steady RANS simulations in SU2 (Spalart–Allmaras) of one swept wing at Mach 0.2 and a Reynolds number of 1 million, on a mesh chosen with a three-mesh study at 10°. Every model setting was chosen on the 9 training flows and frozen before the 4 test flows were used. The error is the volume-weighted difference over the whole flow, divided by how much the wing disturbs the air. The reference below is SU2; for comparison, blending the two nearest simulations gives 5.2 % on average.',vt:[['Whole flow at 3°','VortexMind','SU2 (blending: 6.1 %)','4.5 %'],['Whole flow at 7°','VortexMind','SU2 (blending: 7.5 %)','6.1 %'],['Whole flow at 11°','VortexMind','SU2 (blending: 5.2 %)','3.9 %'],['Whole flow at 15°','VortexMind','SU2 (blending: 2.1 %)','1.5 %'],['Mesh uncertainty of the lift at 10° (GCI)','SU2','Three-mesh study','2.0 %']],fig:['media/vortexmind-compare.jpg','The air at 11°, an angle the model never trained on. Left: the SU2 simulation. Right: the VortexMind prediction.'],
-  scope:'One wing shape, one speed. The aircraft body in the cover and 3D shots is an illustration; the prediction is for the wing alone.'},
  {f:'sim',t:'Hot staging, simulated',gh:'https://github.com/karim-zahran/hot-staging-cfd',s:'What happens in the first milliseconds when a rocket lights its second stage while still attached to the booster. A CFD solver I wrote in Python.',img:'media/hotstaging.jpg',vid:'media/hotstaging.mp4',chips:['Python','Axisymmetric Euler','HLLC','3D render'],
   ov:'Some rockets fire their upper-stage engine while it is still attached to the booster. The exhaust slams into the booster\'s roof, escapes through vents in the interstage and pushes the stages apart. I wrote an axisymmetric compressible-flow solver to watch that happen, then rendered it together with a 3D ascent to staging.',
   nums:[['57 km','Staging altitude, Mach 7.6'],['~4 bar','On the booster dome, 11,000× ambient'],['~640 kN','Push on the booster vs 520 kN thrust'],['0.62 s','To an 8 m gap']],
