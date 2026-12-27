@@ -451,6 +451,7 @@ html,body{overflow-x:clip}
     <div class="oc rv">
       <h3 class="rih">Open code and technical write-ups</h3>
       <div class="ocg">
+        <a class="ocr" href="https://github.com/karim-zahran/vortexmind" target="_blank" rel="noopener"><span class="ock">GitHub · AI and CFD</span><b>vortexmind</b><span>Airflow around a swept wing predicted from 9 simulations: the video, the method and every test result.</span><em>Open repository ↗</em></a>
         <a class="ocr" href="https://github.com/karim-zahran/rotating-detonation-engine" target="_blank" rel="noopener"><span class="ock">GitHub · Python</span><b>rotating-detonation-engine</b><span>2D H₂–air RDE solver, validation scripts (Sod shock tube, CJ speed) and a full write-up of the method.</span><em>Open repository ↗</em></a>
         <a class="ocr" href="https://github.com/karim-zahran/hot-staging-cfd" target="_blank" rel="noopener"><span class="ock">GitHub · Python</span><b>hot-staging-cfd</b><span>Axisymmetric compressible-flow solver for hot staging, the sonic-jet validation case and a write-up of the model.</span><em>Open repository ↗</em></a>
       </div>
@@ -644,13 +645,13 @@ const SKU={'Thermodynamics':['Rotating detonation engine simulator','Stirling en
  'Fluid mechanics':['LAAS liquid rocket engine','Shock in a converging–diverging nozzle','Hot staging, simulated'],
  'Heat transfer':['LAAS liquid rocket engine','Metro vehicle dynamics and thermal loads','x:Undergraduate Researcher, Physics-Guided Thermography'],
  'Rocket propulsion':['Hot staging, simulated','Rotating detonation engine simulator','LAAS liquid rocket engine','Hybrid rocket engine','Shock in a converging–diverging nozzle','Two-stage rocket trajectory analysis'],
- 'Aerodynamics':['Tilt-wing UAV transition aerodynamics','Spearhead UAV','PropellerLab: C++17 rotor hover model'],
+ 'Aerodynamics':['VortexMind: airflow predicted by AI','Tilt-wing UAV transition aerodynamics','Spearhead UAV','PropellerLab: C++17 rotor hover model'],
  'Compressible flow':['Shock in a converging–diverging nozzle','Hot staging, simulated','Rotating detonation engine simulator','lab'],
- 'CFD':['Hot staging, simulated','Rotating detonation engine simulator','Shock in a converging–diverging nozzle','Tilt-wing UAV transition aerodynamics','LAAS liquid rocket engine'],
+ 'CFD':['VortexMind: airflow predicted by AI','Hot staging, simulated','Rotating detonation engine simulator','Shock in a converging–diverging nozzle','Tilt-wing UAV transition aerodynamics','LAAS liquid rocket engine'],
  'Gas dynamics':['Shock in a converging–diverging nozzle','Hot staging, simulated','Rotating detonation engine simulator','lab'],
  'SolidWorks':['LAAS liquid rocket engine'],
  'Flight dynamics':['Tilt-wing UAV transition aerodynamics','Two-stage rocket trajectory analysis'],
- 'Machine learning':['x:Undergraduate Researcher, Physics-Guided Thermography'],
+ 'Machine learning':['VortexMind: airflow predicted by AI','x:Undergraduate Researcher, Physics-Guided Thermography'],
  'MATLAB':['Tilt-wing UAV transition aerodynamics','Metro vehicle dynamics and thermal loads'],
  'Orbital mechanics':['Two-stage rocket trajectory analysis']};
 document.querySelectorAll('#orbit .sat span').forEach(sp=>{const k=sp.textContent;if(SKU[k]){sp.classList.add('ck');sp.setAttribute('role','button');sp.tabIndex=0}});
@@ -858,6 +859,12 @@ requestAnimationFrame(coverLoop);
    PROJECTS
    ===================================================================== */
 const P=[
+ {f:'sim',t:'VortexMind: airflow predicted by AI',gh:'https://github.com/karim-zahran/vortexmind',s:'An AI model that learned from 9 airflow simulations of a swept wing and predicts the full 3D flow at a new angle in 0.04 seconds.',img:'media/vortexmind.jpg',vid:'media/vortexmind.mp4',chips:['Machine learning','POD','CFD','SU2','Python'],
+  ov:'One simulation of the air around a wing took 1.3 to 4.6 hours on a laptop. VortexMind learns from a few of them and predicts the rest. Proper orthogonal decomposition (POD) finds 7 patterns that describe how the flow changes with angle, and a small neural network learns how much of each pattern belongs to any angle between 0° and 16°. Adding them up gives pressure and velocity at 318,960 points around the wing.',
+  nums:[['4.0 %','Average error on 4 unseen angles'],['0.04 s','Per prediction of the full 3D flow'],['13 of 13','SU2 simulations converged'],['318,960','Points predicted around the wing']],
+  hi:['Trained on 9 simulations (0° to 16°, every 2°) and tested once on 4 angles kept hidden: 3°, 7°, 11° and 15°.','Pattern 1 alone holds 96 % of the change between flows.','Better than blending the two nearest simulations at all 4 test angles.','Adding a physics penalty barely changed the error, so the improvement comes from the POD and the network.'],
+  vb:'4.0 % average error on 4 unseen angles',vm:'The data are steady RANS simulations in SU2 (Spalart–Allmaras) of one swept wing at Mach 0.2 and a Reynolds number of 1 million, on a mesh chosen with a three-mesh study at 10°. Every model setting was chosen on the 9 training flows and frozen before the 4 test flows were used. The error is the volume-weighted difference over the whole flow, divided by how much the wing disturbs the air. The reference below is SU2; for comparison, blending the two nearest simulations gives 5.2 % on average.',vt:[['Whole flow at 3°','VortexMind','SU2 (blending: 6.1 %)','4.5 %'],['Whole flow at 7°','VortexMind','SU2 (blending: 7.5 %)','6.1 %'],['Whole flow at 11°','VortexMind','SU2 (blending: 5.2 %)','3.9 %'],['Whole flow at 15°','VortexMind','SU2 (blending: 2.1 %)','1.5 %'],['Mesh uncertainty of the lift at 10° (GCI)','SU2','Three-mesh study','2.0 %']],fig:['media/vortexmind-compare.jpg','The air at 11°, an angle the model never trained on. Left: the SU2 simulation. Right: the VortexMind prediction.'],
+  scope:'One wing shape, one speed. The aircraft body in the cover and 3D shots is an illustration; the prediction is for the wing alone.'},
  {f:'sim',t:'Hot staging, simulated',gh:'https://github.com/karim-zahran/hot-staging-cfd',s:'What happens in the first milliseconds when a rocket lights its second stage while still attached to the booster. A CFD solver I wrote in Python.',img:'media/hotstaging.jpg',vid:'media/hotstaging.mp4',chips:['Python','Axisymmetric Euler','HLLC','3D render'],
   ov:'Some rockets fire their upper-stage engine while it is still attached to the booster. The exhaust slams into the booster\'s roof, escapes through vents in the interstage and pushes the stages apart. I wrote an axisymmetric compressible-flow solver to watch that happen, then rendered it together with a 3D ascent to staging.',
   nums:[['57 km','Staging altitude, Mach 7.6'],['~4 bar','On the booster dome, 11,000× ambient'],['~640 kN','Push on the booster vs 520 kN thrust'],['0.62 s','To an 8 m gap']],
